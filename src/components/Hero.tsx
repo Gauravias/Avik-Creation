@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import type { CSSProperties, FC } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -8,7 +9,6 @@ import {
   ChevronRight,
   IndianRupee,
   Megaphone,
-  Sparkles,
   Laptop,
   Monitor,
   Smartphone,
@@ -53,7 +53,8 @@ const SLIDES: Slide[] = [
     isbn: 'ISBN 978-93-5842-104-8',
     tag: 'Full Package',
     icon: BookOpen,
-    accentGradient: 'from-[#0052CC] via-[#1A8CFF] to-[#003380] dark:from-[#FF7300] dark:via-[#FFA600] dark:to-[#9A3412]',
+    accentGradient:
+      'from-[#0052CC] via-[#1A8CFF] to-[#003380] dark:from-[#FF7300] dark:via-[#FFA600] dark:to-[#9A3412]',
   },
   {
     id: 'pod',
@@ -66,7 +67,8 @@ const SLIDES: Slide[] = [
     isbn: 'ISBN 978-93-5842-219-9',
     tag: 'Design & Print',
     icon: Printer,
-    accentGradient: 'from-[#1A8CFF] via-[#0052CC] to-[#0284C7] dark:from-[#FFA600] dark:via-[#FF7300] dark:to-[#C2410C]',
+    accentGradient:
+      'from-[#1A8CFF] via-[#0052CC] to-[#0284C7] dark:from-[#FFA600] dark:via-[#FF7300] dark:to-[#C2410C]',
   },
   {
     id: 'distribution',
@@ -79,7 +81,8 @@ const SLIDES: Slide[] = [
     isbn: 'ISBN 978-93-5842-308-0',
     tag: 'Digital Growth',
     icon: Globe,
-    accentGradient: 'from-[#0052CC] via-[#0F3D91] to-[#1A8CFF] dark:from-[#FF7300] dark:via-[#9A3412] dark:to-[#FFA600]',
+    accentGradient:
+      'from-[#0052CC] via-[#0F3D91] to-[#1A8CFF] dark:from-[#FF7300] dark:via-[#9A3412] dark:to-[#FFA600]',
   },
   {
     id: 'editorial',
@@ -92,7 +95,8 @@ const SLIDES: Slide[] = [
     isbn: 'ISBN 978-93-5842-415-5',
     tag: 'All-in-One',
     icon: Megaphone,
-    accentGradient: 'from-[#0F172A] via-[#0052CC] to-[#1A8CFF] dark:from-[#090d16] dark:via-[#FF7300] dark:to-[#FFA600]',
+    accentGradient:
+      'from-[#0F172A] via-[#0052CC] to-[#1A8CFF] dark:from-[#090d16] dark:via-[#FF7300] dark:to-[#FFA600]',
   },
 ];
 
@@ -173,10 +177,6 @@ const CSS = `
   0%,49%{opacity:1}
   50%,100%{opacity:0}
 }
-@keyframes ac-twinkle{
-  0%,100%{opacity:.15;transform:scale(.6) rotate(0deg)}
-  50%{opacity:1;transform:scale(1.15) rotate(25deg)}
-}
 @keyframes ac-shine{
   0%{transform:translateX(-130%) skewX(-18deg)}
   55%,100%{transform:translateX(230%) skewX(-18deg)}
@@ -219,22 +219,21 @@ const animStyle = (
   delay: number,
   name = 'ac-spring-up',
   dur = 700
-): React.CSSProperties => ({
+): CSSProperties => ({
   animation: `${name} ${dur}ms cubic-bezier(.22,1,.36,1) ${delay}ms both`,
   animationPlayState: ready ? 'running' : 'paused',
 });
 
-/** Infinite looping animation helper (synced to one story cycle by default). */
 const loop = (
   name: string,
   delay = 0,
   timing = 'ease-in-out',
   ms = SLIDE_MS
-): React.CSSProperties => ({
+): CSSProperties => ({
   animation: `${name} ${ms}ms ${timing} ${delay}ms infinite`,
 });
 
-const LogoMark: React.FC<{ size?: number; logoSrc?: string }> = ({ size = 36, logoSrc }) =>
+const LogoMark: FC<{ size?: number; logoSrc?: string }> = ({ size = 36, logoSrc = '/logo.png' }) =>
   logoSrc ? (
     <img
       src={logoSrc}
@@ -258,11 +257,7 @@ const LogoMark: React.FC<{ size?: number; logoSrc?: string }> = ({ size = 36, lo
     </span>
   );
 
-/* ====================================================================== */
-/*                  SHARED SCREEN CONTENT (clean + readable)               */
-/* ====================================================================== */
-
-const BookCover: React.FC<{ slide: Slide; className?: string }> = ({ slide, className = '' }) => (
+const BookCover: FC<{ slide: Slide; className?: string }> = ({ slide, className = '' }) => (
   <div
     className={`relative flex flex-col justify-between overflow-hidden rounded-[3px] bg-gradient-to-br ${slide.accentGradient} p-2 text-white shadow-[4px_6px_14px_rgba(0,0,0,0.35)] ${className}`}
   >
@@ -272,12 +267,14 @@ const BookCover: React.FC<{ slide: Slide; className?: string }> = ({ slide, clas
       className="ac-loop absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent"
       style={{ animation: 'ac-shine 3.6s ease-in-out infinite' }}
     />
-    <span className="pl-1 text-[7px] font-extrabold uppercase tracking-[0.18em] opacity-90">Advik Press</span>
+    <span className="pl-1 text-[7px] font-extrabold uppercase tracking-[0.18em] opacity-90">
+      Advik Press
+    </span>
     <span className="pl-1 text-[10px] font-extrabold leading-tight">{slide.bookTitle}</span>
   </div>
 );
 
-const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string }> = ({
+const ScreenContent: FC<{ slide: Slide; variant: Variant; logoSrc?: string }> = ({
   slide,
   variant,
   logoSrc,
@@ -295,7 +292,6 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#CFE3FF] to-[#FFE3CC] text-slate-900 dark:from-[#0a1a3d] dark:to-[#3a1a05] dark:text-slate-50">
-      {/* menu bar / status bar */}
       {phone ? (
         <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-start justify-between px-5 pt-[10px] text-[11px] font-bold text-slate-900 dark:text-white">
           <span>9:41</span>
@@ -313,7 +309,6 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
         </div>
       )}
 
-      {/* window (opaque for clarity) */}
       <div
         className={`absolute inset-x-1.5 bottom-1.5 flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.25)] dark:border-slate-700 dark:bg-[#0b1120] ${
           phone ? 'top-11' : 'top-[22px]'
@@ -334,7 +329,6 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
         </div>
 
         <div className="relative min-h-0 flex-1">
-          {/* STAGE 1 — Design */}
           <div className={`ac-stage-write ${stage}`} style={loop('ac-stage-write')}>
             <div className="flex items-center justify-between">
               <span className={pill}>
@@ -344,7 +338,10 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
               <span className={sub}>1 / 3</span>
             </div>
             <div className="flex min-h-0 flex-1 gap-2.5">
-              <BookCover slide={slide} className={phone ? 'h-[96px] w-[66px] shrink-0 self-start' : 'w-[72px] shrink-0'} />
+              <BookCover
+                slide={slide}
+                className={phone ? 'h-[96px] w-[66px] shrink-0 self-start' : 'w-[72px] shrink-0'}
+              />
               <div className={`min-w-0 flex-1 space-y-2 p-2 ${panel}`}>
                 <div className="flex items-center gap-1 text-[11px] font-bold text-slate-800 dark:text-slate-100">
                   Typesetting
@@ -372,7 +369,6 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
             </div>
           </div>
 
-          {/* STAGE 2 — Launch */}
           <div className={`ac-stage-site ${stage}`} style={loop('ac-stage-site')}>
             <div className="flex items-center justify-between">
               <div className="flex min-w-0 items-center gap-1.5">
@@ -409,7 +405,6 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
             </div>
           </div>
 
-          {/* STAGE 3 — Published */}
           <div className={`ac-stage-published ${stage}`} style={loop('ac-stage-published')}>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400">
@@ -419,13 +414,24 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
               <span className={sub}>3 / 3</span>
             </div>
             <div className="flex min-h-0 flex-1 items-center gap-2.5 rounded-lg border border-[#0052CC]/25 bg-[#0052CC]/5 p-2 dark:border-[#FF7300]/35 dark:bg-[#FF7300]/10">
-              <BookCover slide={slide} className={phone ? 'h-[84px] w-[58px] shrink-0' : 'h-[68px] w-[48px] shrink-0'} />
+              <BookCover
+                slide={slide}
+                className={phone ? 'h-[84px] w-[58px] shrink-0' : 'h-[68px] w-[48px] shrink-0'}
+              />
               <div className="min-w-0 flex-1 space-y-0.5">
-                <p className="truncate text-[11px] font-extrabold text-[#0052CC] dark:text-[#FFA600]">{slide.bookTitle}</p>
-                <p className="truncate text-[9px] font-medium text-slate-600 dark:text-slate-300">{slide.isbn}</p>
-                <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Printed, listed &amp; live</p>
+                <p className="truncate text-[11px] font-extrabold text-[#0052CC] dark:text-[#FFA600]">
+                  {slide.bookTitle}
+                </p>
+                <p className="truncate text-[9px] font-medium text-slate-600 dark:text-slate-300">
+                  {slide.isbn}
+                </p>
+                <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                  Printed, listed &amp; live
+                </p>
                 {!phone && (
-                  <p className="text-[10px] font-bold text-slate-700 dark:text-slate-100">100% Profit · 150+ Countries</p>
+                  <p className="text-[10px] font-bold text-slate-700 dark:text-slate-100">
+                    100% Profit · 150+ Countries
+                  </p>
                 )}
               </div>
             </div>
@@ -439,8 +445,12 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
                     key={l}
                     className="rounded-md border border-slate-200 bg-white py-1 text-center dark:border-slate-700 dark:bg-slate-800"
                   >
-                    <p className="text-[12px] font-extrabold leading-none text-[#0052CC] dark:text-[#FF7300]">{v}</p>
-                    <p className="mt-0.5 text-[9px] font-semibold text-slate-500 dark:text-slate-300">{l}</p>
+                    <p className="text-[12px] font-extrabold leading-none text-[#0052CC] dark:text-[#FF7300]">
+                      {v}
+                    </p>
+                    <p className="mt-0.5 text-[9px] font-semibold text-slate-500 dark:text-slate-300">
+                      {l}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -452,11 +462,7 @@ const ScreenContent: React.FC<{ slide: Slide; variant: Variant; logoSrc?: string
   );
 };
 
-/* ====================================================================== */
-/*                               3D DEVICES                                */
-/* ====================================================================== */
-
-const deviceStage = (active: boolean, from: string): React.CSSProperties => ({
+const deviceStage = (active: boolean, from: string): CSSProperties => ({
   position: 'absolute',
   inset: 0,
   display: 'flex',
@@ -477,8 +483,7 @@ interface DeviceProps {
   logoSrc?: string;
 }
 
-/* ---------- 3D MacBook (silver in light, space black in dark) ---------- */
-const MacBook3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => (
+const MacBook3D: FC<DeviceProps> = ({ active, slide, logoSrc }) => (
   <div className="relative h-[330px] w-[340px]">
     <div
       aria-hidden
@@ -489,7 +494,6 @@ const MacBook3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => (
       style={{ transformStyle: 'preserve-3d', animation: 'ac-sway 9s ease-in-out infinite' }}
     >
       <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-22deg)' }}>
-        {/* LID */}
         <div
           className="absolute left-0"
           style={{
@@ -520,7 +524,6 @@ const MacBook3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => (
           </div>
         </div>
 
-        {/* BASE */}
         <div
           className="absolute rounded-b-[20px] rounded-t-[3px] border border-slate-400/60 bg-gradient-to-b from-slate-200 via-slate-100 to-slate-300 shadow-xl dark:border-slate-600/70 dark:from-[#343843] dark:via-[#2a2e37] dark:to-[#1f2229]"
           style={{
@@ -552,8 +555,7 @@ const MacBook3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => (
   </div>
 );
 
-/* ---------- Mac desktop (iMac) on a table ---------- */
-const IMac3D: React.FC<DeviceProps> = ({ slide, logoSrc }) => (
+const IMac3D: FC<DeviceProps> = ({ slide, logoSrc }) => (
   <div className="relative h-[340px] w-[400px]">
     <div
       aria-hidden
@@ -564,7 +566,6 @@ const IMac3D: React.FC<DeviceProps> = ({ slide, logoSrc }) => (
       style={{ transformStyle: 'preserve-3d', animation: 'ac-sway-sm 10s ease-in-out infinite' }}
     >
       <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-18deg)' }}>
-        {/* TABLE */}
         <div
           className="absolute rounded-[26px] border border-slate-300/80 bg-gradient-to-b from-white via-slate-100 to-slate-200 shadow-2xl dark:border-white/10 dark:from-[#1f2937] dark:via-[#161d2b] dark:to-[#0d121c]"
           style={{
@@ -588,10 +589,16 @@ const IMac3D: React.FC<DeviceProps> = ({ slide, logoSrc }) => (
           <span className="absolute left-[296px] top-[110px] h-[48px] w-[24px] rounded-full border border-slate-300 bg-gradient-to-b from-white to-slate-200 shadow-sm dark:border-white/10 dark:from-[#2a2e37] dark:to-[#1b1e25]" />
         </div>
 
-        {/* DISPLAY */}
         <div
           className="absolute"
-          style={{ left: 32, top: 12, width: 336, height: 250, transform: 'translateZ(52px)', transformStyle: 'preserve-3d' }}
+          style={{
+            left: 32,
+            top: 12,
+            width: 336,
+            height: 250,
+            transform: 'translateZ(52px)',
+            transformStyle: 'preserve-3d',
+          }}
         >
           <div className="absolute inset-x-0 top-0 h-[236px] overflow-hidden rounded-[14px] border border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-[#0b0d12]">
             <div className="m-[8px] h-[188px] overflow-hidden rounded-[4px] bg-black ring-1 ring-black/40">
@@ -611,9 +618,8 @@ const IMac3D: React.FC<DeviceProps> = ({ slide, logoSrc }) => (
   </div>
 );
 
-/* ---------- iPhone ---------- */
-const IPhone3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => {
-  const chipStyle = (delay: number): React.CSSProperties => ({
+const IPhone3D: FC<DeviceProps> = ({ active, slide, logoSrc }) => {
+  const chipStyle = (delay: number): CSSProperties => ({
     opacity: active ? 1 : 0,
     transform: active ? 'translateY(0) scale(1)' : 'translateY(16px) scale(.9)',
     transition: 'opacity 600ms ease, transform 700ms cubic-bezier(.22,1,.36,1)',
@@ -679,7 +685,9 @@ const IPhone3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => {
           </span>
           <div className="leading-tight">
             <p className="text-[9px] font-extrabold text-slate-900 dark:text-white">New order</p>
-            <p className="text-[8px] font-semibold text-slate-500 dark:text-slate-400">Amazon · Flipkart</p>
+            <p className="text-[8px] font-semibold text-slate-500 dark:text-slate-400">
+              Amazon · Flipkart
+            </p>
           </div>
         </div>
       </div>
@@ -687,11 +695,9 @@ const IPhone3D: React.FC<DeviceProps> = ({ active, slide, logoSrc }) => {
   );
 };
 
-/* ------------------------------ Main Hero Component ------------------------------ */
-
-export const Hero: React.FC<HeroProps> = ({
+export const Hero: FC<HeroProps> = ({
   videoSrc = '/video.mp4',
-  logoSrc,
+  logoSrc = '/logo.png',
   onSelectPlan,
 }) => {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -724,7 +730,6 @@ export const Hero: React.FC<HeroProps> = ({
     return () => clearTimeout(t);
   }, [activeSlide, ready]);
 
-  // Restart the in-screen story whenever the slide changes or the intro ends.
   const screenKey = `${current.id}-${ready ? 'r' : 'w'}`;
 
   const ctrlBtn =
@@ -758,7 +763,6 @@ export const Hero: React.FC<HeroProps> = ({
           className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#090d16]/94 via-[#090d16]/78 to-[#090d16]/62 dark:block"
         />
 
-        {/* premium ambience: aurora glows + fine dot grid */}
         <div
           aria-hidden
           className="ac-loop pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#1A8CFF]/20 blur-3xl dark:bg-[#FF7300]/16"
@@ -782,7 +786,6 @@ export const Hero: React.FC<HeroProps> = ({
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 md:gap-8 lg:grid-cols-12 lg:gap-7">
-            {/* LEFT COLUMN */}
             <div className="space-y-3 sm:space-y-4 lg:col-span-6">
               <div className="ac-anim" style={animStyle(ready, 0, 'ac-spring-up', 550)}>
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#0052CC] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md shadow-[#0052CC]/30 transition-colors duration-300 dark:bg-[#FF7300] dark:text-slate-950 dark:shadow-[#FF7300]/30">
@@ -841,7 +844,9 @@ export const Hero: React.FC<HeroProps> = ({
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
                 <a
-                  href="tel:+918299890048"
+                  href="https://wa.me/918299890048?text=Hi%20Advik%20Creations%2C%20I%20would%20like%20to%20talk%20to%20the%20publishing%20desk."
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border-2 border-[#0052CC] bg-white/90 px-4 py-2 text-xs font-bold text-[#0052CC] backdrop-blur transition-all duration-200 hover:bg-[#0052CC] hover:text-white dark:border-[#FF7300] dark:bg-[#050811]/90 dark:text-[#FFA600] dark:hover:bg-[#FF7300] dark:hover:text-slate-950 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
@@ -849,7 +854,6 @@ export const Hero: React.FC<HeroProps> = ({
                 </a>
               </div>
 
-              {/* Topic Switcher Pills */}
               <div
                 className="ac-anim flex flex-wrap items-center gap-1.5 pt-1"
                 style={animStyle(ready, 440, 'ac-spring-up', 650)}
@@ -877,7 +881,6 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            {/* RIGHT COLUMN — morphing 3D device showcase */}
             <div
               className="ac-anim relative flex flex-col items-center lg:col-span-6"
               style={animStyle(ready, 220, 'ac-spring-up', 750)}
@@ -904,10 +907,14 @@ export const Hero: React.FC<HeroProps> = ({
               />
 
               <div className="relative z-10 flex w-full max-w-[540px] flex-col gap-3">
-                {/* Device stage */}
                 <div className="relative h-[300px] w-full sm:h-[380px]">
                   <div className="absolute inset-0 origin-center scale-[0.78] sm:scale-100">
-                    <div style={deviceStage(device === 'laptop', 'translate3d(0,30px,-120px) scale(.9)')}>
+                    <div
+                      style={deviceStage(
+                        device === 'laptop',
+                        'translate3d(0,30px,-120px) scale(.9)'
+                      )}
+                    >
                       <MacBook3D
                         key={`mb-${screenKey}`}
                         active={device === 'laptop'}
@@ -944,13 +951,22 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                 </div>
 
-                {/* Controls */}
                 <div className="flex w-full flex-wrap items-center justify-between gap-2 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <button type="button" aria-label="Previous slide" onClick={() => go(activeSlide - 1)} className={ctrlBtn}>
+                    <button
+                      type="button"
+                      aria-label="Previous slide"
+                      onClick={() => go(activeSlide - 1)}
+                      className={ctrlBtn}
+                    >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
-                    <button type="button" aria-label="Next slide" onClick={() => go(activeSlide + 1)} className={ctrlBtn}>
+                    <button
+                      type="button"
+                      aria-label="Next slide"
+                      onClick={() => go(activeSlide + 1)}
+                      className={ctrlBtn}
+                    >
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -995,7 +1011,6 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       </div>
 
-      {/* OPENING ANIMATION */}
       {intro !== 'done' && (
         <div
           aria-hidden
@@ -1026,3 +1041,5 @@ export const Hero: React.FC<HeroProps> = ({
     </section>
   );
 };
+
+export default Hero;

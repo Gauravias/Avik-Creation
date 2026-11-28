@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Home } from './page/Home';
 
-type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'dark';
 
 const WHATSAPP_NUMBER = '918299890048';
 const THEME_STORAGE_KEY = 'advik-creations-theme-v2';
@@ -38,7 +38,12 @@ export function App() {
 
   return (
     <div className="min-h-screen w-full bg-white text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar
+        {...({
+          theme,
+          onToggleTheme: toggleTheme,
+        } as Record<string, unknown>)}
+      />
       <main>
         <Home videoSrc="/video.mp4" onSelectPlan={handleSelectPlan} />
       </main>
