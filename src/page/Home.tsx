@@ -3,6 +3,8 @@ import { Hero } from '../components/Hero';
 import { AboutPublisherSection } from '../components/AboutPublisherSection';
 import { ReflectiveGallerySection } from '../components/ReflectiveGallerySection';
 import WhyAuthorsChooseUs from '../components/WhyAuthorsChooseUs';
+import { Client } from '../components/Client';
+import Faq from '../components/Faq';
 
 interface HomeProps {
   videoSrc?: string;
@@ -25,7 +27,7 @@ export const Home: React.FC<HomeProps> = ({
 
       <AboutPublisherSection
         imageSrc="/girl.png"
-        companyName="Advik Creations"
+        companyName="Vagmine Books"
         onChoosePlan={() => onSelectPlan?.('Publishing Plans')}
         onOpenCalculator={() => {
           document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' });
@@ -34,6 +36,11 @@ export const Home: React.FC<HomeProps> = ({
 
       <ReflectiveGallerySection />
       <WhyAuthorsChooseUs />
+      <Client
+        companyName="Vagmine Books"
+        onStartProject={onSelectPlan}
+      />
+      <Faq />
     </div>
   );
 };

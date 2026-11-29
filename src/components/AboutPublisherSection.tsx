@@ -1,14 +1,14 @@
-import React from 'react';
+import type { CSSProperties, FC } from 'react';
 import {
   ArrowRight,
-  Award,
   BookOpen,
   Calculator,
   CheckCircle2,
   Cpu,
   Globe,
-  IndianRupee,
-  ShieldCheck,
+  Megaphone,
+  PenTool,
+  Printer,
 } from 'lucide-react';
 
 interface AboutPublisherSectionProps {
@@ -22,40 +22,40 @@ const PETAL_INDICES = Array.from({ length: 16 }, (_, idx) => idx);
 
 const HIGHLIGHTS = [
   {
+    icon: BookOpen,
+    title: 'Book Publishing & Printing',
+    detail: 'Book publishing & book printing since 2021.',
+  },
+  {
+    icon: Printer,
+    title: 'Book & Poster Design',
+    detail: 'Book design & high-impact poster design.',
+  },
+  {
+    icon: PenTool,
+    title: 'Markup & Content',
+    detail: 'Precision markup design & content creation.',
+  },
+  {
+    icon: Megaphone,
+    title: 'Digital Marketing',
+    detail: 'Growth campaigns & audience reach.',
+  },
+  {
     icon: Cpu,
-    title: 'New-age, tech-driven',
-    detail: 'Hybrid POD, stock & in-house sales.',
+    title: 'Website & App Design',
+    detail: 'Modern website design & app design.',
   },
   {
     icon: Globe,
-    title: '150+ countries reach',
-    detail: 'Amazon, Flipkart & global stores.',
-  },
-  {
-    icon: IndianRupee,
-    title: '100% profit share',
-    detail: 'Full earnings under your copyright.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'ISO 9001:2015 certified',
-    detail: 'Structured print & publishing quality.',
-  },
-  {
-    icon: BookOpen,
-    title: 'Blockchain timestamping',
-    detail: 'Verifiable authorship & edition proof.',
-  },
-  {
-    icon: Award,
-    title: 'Award-winning publisher',
-    detail: 'BREW Readers Choice 2024–25 & more.',
+    title: 'Established 2021',
+    detail: 'All-in-one creative & publishing studio.',
   },
 ];
 
-export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
+export const AboutPublisherSection: FC<AboutPublisherSectionProps> = ({
   imageSrc = '/girl.png',
-  companyName = 'Advik Creations',
+  companyName = 'Vagmine Books',
   onChoosePlan,
   onOpenCalculator,
 }) => {
@@ -65,12 +65,12 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
       className="relative flex w-full items-center overflow-x-clip bg-white pt-10 pb-8 text-slate-900 transition-colors duration-300 lg:min-h-[calc(100vh-80px)] lg:py-8 dark:bg-[#090d16] dark:text-slate-100"
     >
       <style>{`
-        @keyframes ac-flower-turn {
+        @keyframes vb-flower-turn {
           to {
             transform: rotate(360deg);
           }
         }
-        @keyframes ac-girl-float {
+        @keyframes vb-girl-float {
           0%, 100% {
             transform: translateY(0px);
           }
@@ -78,28 +78,28 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
             transform: translateY(-4px);
           }
         }
-        .ac-flower-rotor {
-          animation: ac-flower-turn 95s linear infinite;
+        .vb-flower-rotor {
+          animation: vb-flower-turn 95s linear infinite;
           transform-origin: center;
         }
-        .ac-flower-petal {
+        .vb-flower-petal {
           position: absolute;
           inset: calc(var(--i) * 2.65%);
           border-radius: 36%;
           background: linear-gradient(
             142deg,
-            #DBEAFE -18%,
-            #60A5FA 12%,
-            #1A8CFF 50%,
-            #0052CC 100%
+            #FFF3E6 -18%,
+            #FDBA74 12%,
+            #F48C06 50%,
+            #E85D04 100%
           );
           transform: rotate(calc(var(--i) * 17deg));
           box-shadow:
-            inset 2px 3px 3px rgba(255, 255, 255, 0.55),
-            inset -3px -5px 8px rgba(0, 51, 128, 0.2),
-            8px 14px 20px rgba(0, 82, 204, 0.16);
+            inset 2px 3px 3px rgba(255, 255, 255, 0.6),
+            inset -3px -5px 8px rgba(154, 52, 18, 0.2),
+            8px 14px 20px rgba(232, 93, 4, 0.16);
         }
-        .dark .ac-flower-petal {
+        .dark .vb-flower-petal {
           background: linear-gradient(
             142deg,
             #FFEDD5 -18%,
@@ -112,8 +112,12 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
             inset -3px -5px 8px rgba(124, 45, 18, 0.35),
             8px 14px 22px rgba(255, 115, 0, 0.22);
         }
+        .vb-bottom-fade-mask {
+          -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+        }
         @media (prefers-reduced-motion: reduce) {
-          .ac-flower-rotor, .ac-girl-float {
+          .vb-flower-rotor, .vb-girl-float {
             animation: none !important;
           }
         }
@@ -121,51 +125,56 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* LEFT SIDE — Full head visible + flower sculpture behind girl.png */}
+          {/* LEFT SIDE — Flower sculpture + subtle bottom fade on image */}
           <div className="relative flex items-end justify-center pt-6 sm:pt-8 lg:col-span-5">
             <div
               aria-hidden="true"
               className="pointer-events-none relative mt-6 h-[290px] w-[290px] -rotate-12 sm:h-[340px] sm:w-[340px] lg:h-[370px] lg:w-[370px]"
             >
-              <div className="ac-flower-rotor absolute inset-0">
+              <div className="vb-flower-rotor absolute inset-0">
                 {PETAL_INDICES.map((i) => (
                   <div
                     key={i}
-                    className="ac-flower-petal"
-                    style={{ '--i': i } as React.CSSProperties}
+                    className="vb-flower-petal"
+                    style={{ '--i': i } as CSSProperties}
                   />
                 ))}
               </div>
             </div>
 
-            <div className="ac-girl-float pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-center">
-              <img
-                src={imageSrc}
-                alt={`${companyName} author showcase`}
-                className="max-h-[340px] w-auto object-contain object-top drop-shadow-[0_14px_26px_rgba(15,23,42,0.22)] sm:max-h-[400px] lg:max-h-[430px] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.65)]"
-              />
+            <div className="vb-girl-float pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-center">
+              <div className="relative">
+                <img
+                  src={imageSrc}
+                  alt={`${companyName} showcase`}
+                  className="vb-bottom-fade-mask max-h-[340px] w-auto object-contain object-top drop-shadow-[0_14px_26px_rgba(15,23,42,0.22)] sm:max-h-[400px] lg:max-h-[430px] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.65)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-white via-white/40 to-transparent dark:from-[#090d16] dark:via-[#090d16]/45"
+                />
+              </div>
             </div>
           </div>
 
-          {/* RIGHT SIDE — Clean, airy, easy-to-read content */}
+          {/* RIGHT SIDE — Vagmine Books Work & Intro (Est. 2021) */}
           <div className="space-y-4 lg:col-span-7">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#0052CC]/20 bg-[#0052CC]/10 px-3.5 py-1 text-xs font-bold tracking-wide text-[#0052CC] dark:border-[#FF7300]/25 dark:bg-[#FF7300]/15 dark:text-[#FFA600]">
-                <span>Since 2014</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E85D04]/25 bg-[#E85D04]/10 px-3.5 py-1 text-xs font-bold tracking-wide text-[#E85D04] dark:border-[#FF7300]/25 dark:bg-[#FF7300]/15 dark:text-[#FFA600]">
+                <span>Established in 2021</span>
                 <span>•</span>
-                <span>Publish with {companyName}</span>
+                <span>{companyName}</span>
               </span>
 
               <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-3xl lg:text-[34px] dark:text-white">
-                Publish with{' '}
-                <span className="text-[#0052CC] dark:text-[#FF7300]">{companyName}</span>
+                About{' '}
+                <span className="text-[#E85D04] dark:text-[#FF7300]">{companyName}</span>
               </h2>
 
               <p className="max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                {companyName} is a new-age, technology-driven publisher catering to authors
-                worldwide. We operate a hybrid Print-on-Demand model—keeping stock, controlling
-                reprints, and handling ecommerce sales in-house for better quality and marketing
-                flexibility.
+                Established in 2021, {companyName} handles book publishing, book printing,
+                digital marketing, and content creation—alongside book design, poster design,
+                markup design, website design, and app design—all under one roof.
               </p>
             </div>
 
@@ -173,15 +182,15 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
               {HIGHLIGHTS.map(({ icon: Icon, title, detail }) => (
                 <li
                   key={title}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3 shadow-2xs transition-colors dark:border-slate-800 dark:bg-[#111827]"
+                  className="flex flex-col justify-between rounded-xl border border-orange-200/80 bg-white p-3 shadow-2xs transition-colors dark:border-slate-800 dark:bg-[#111827]"
                 >
                   <div className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0052CC]/12 text-[#0052CC] dark:bg-[#FF7300]/15 dark:text-[#FF7300]">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E85D04]/12 text-[#E85D04] dark:bg-[#FF7300]/15 dark:text-[#FF7300]">
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
                       <p className="flex items-center gap-1 text-xs font-extrabold leading-snug text-slate-900 sm:text-[13px] dark:text-white">
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0052CC] dark:text-[#FF7300]" />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#E85D04] dark:text-[#FF7300]" />
                         <span className="truncate">{title}</span>
                       </p>
                       <p className="mt-1 text-xs leading-snug text-slate-600 dark:text-slate-400">
@@ -203,7 +212,7 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
                     document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0052CC] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#0052CC]/25 transition hover:bg-[#003d99] sm:text-sm dark:bg-[#FF7300] dark:text-slate-950 dark:shadow-[#FF7300]/25 dark:hover:bg-[#FFA600] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E85D04] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#E85D04]/25 transition hover:bg-[#C2410C] sm:text-sm dark:bg-[#FF7300] dark:text-slate-950 dark:shadow-[#FF7300]/25 dark:hover:bg-[#FFA600] cursor-pointer"
               >
                 <span>Choose your plan</span>
                 <ArrowRight className="h-4 w-4" />
@@ -218,7 +227,7 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
                     document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-[#0052CC] bg-white px-5 py-2.5 text-xs font-bold text-[#0052CC] transition hover:bg-[#0052CC] hover:text-white sm:text-sm dark:border-[#FF7300] dark:bg-transparent dark:text-[#FFA600] dark:hover:bg-[#FF7300] dark:hover:text-slate-950 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#E85D04] bg-white px-5 py-2.5 text-xs font-bold text-[#E85D04] transition hover:bg-[#E85D04] hover:text-white sm:text-sm dark:border-[#FF7300] dark:bg-transparent dark:text-[#FFA600] dark:hover:bg-[#FF7300] dark:hover:text-slate-950 cursor-pointer"
               >
                 <Calculator className="h-4 w-4" />
                 <span>Royalty calculator</span>
@@ -230,3 +239,5 @@ export const AboutPublisherSection: React.FC<AboutPublisherSectionProps> = ({
     </section>
   );
 };
+
+export default AboutPublisherSection;
