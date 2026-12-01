@@ -17,6 +17,14 @@ import {
   Award,
 } from 'lucide-react';
 
+export interface PaperpubProps {
+  companyName?: string;
+  whatsappNumber?: string;
+  phoneDisplay?: string;
+  onNavigate?: (path: string, sectionId?: string) => void;
+  onPublishAction?: (planName: string) => void;
+}
+
 const PAPER_CHAPTERS = [
   {
     pageLeft: 1,
@@ -132,9 +140,9 @@ export function Paperpub({
   phoneDisplay = '+91 82998 90048',
   onNavigate,
   onPublishAction,
-}) {
+}: PaperpubProps) {
   const [spreadIndex, setSpreadIndex] = useState(0);
-  const [flipDirection, setFlipDirection] = useState('next');
+  const [flipDirection, setFlipDirection] = useState<'next' | 'prev'>('next');
   const [isFlipping, setIsFlipping] = useState(false);
 
   const currentSpread = PAPER_CHAPTERS[spreadIndex];
@@ -143,9 +151,9 @@ export function Paperpub({
     const prevTitle = document.title;
     document.title = `Paperback Book Publishing in India | Print, ISBN & Distribution – ${companyName}`;
 
-    const setMeta = (name, content, isProp = false) => {
+    const setMeta = (name: string, content: string, isProp = false) => {
       const selector = isProp ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-      let el = document.querySelector(selector);
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (!el) {
         el = document.createElement('meta');
         if (isProp) el.setAttribute('property', name);
@@ -175,11 +183,11 @@ export function Paperpub({
     );
 
     const schemaId = 'vagmine-paperback-publishing-schema';
-    let script = document.getElementById(schemaId);
+    let script = document.getElementById(schemaId) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
       script.id = schemaId;
-      script.type = 'application/ld+json';
+      script.setAttribute('type', 'application/ld+json');
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify({
@@ -201,7 +209,7 @@ export function Paperpub({
     };
   }, [companyName, phoneDisplay]);
 
-  const handlePageTurn = (dir) => {
+  const handlePageTurn = (dir: 'next' | 'prev') => {
     if (isFlipping) return;
     setFlipDirection(dir);
     setIsFlipping(true);
@@ -214,7 +222,7 @@ export function Paperpub({
     }, 260);
   };
 
-  const triggerPublishQuote = (topic) => {
+  const triggerPublishQuote = (topic: string) => {
     if (onPublishAction) {
       onPublishAction(topic);
       return;
@@ -229,7 +237,6 @@ export function Paperpub({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
-      {/* Realistic Paper Texture & Page Flip CSS */}
       <style>{`
         .real-paper-sheet {
           background-color: #FCF8EE;
@@ -263,7 +270,6 @@ export function Paperpub({
         }
       `}</style>
 
-      {/* Top Contact & Breadcrumb Bar */}
       <div className="border-b border-orange-100 bg-[#FFF8F2] dark:border-slate-800 dark:bg-[#0d1322]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-bold text-slate-600 dark:text-slate-400">
@@ -296,7 +302,6 @@ export function Paperpub({
         </div>
       </div>
 
-      {/* Hero Introduction Section */}
       <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-b from-[#FFF8F2] via-white to-white py-12 sm:py-16 lg:py-20 dark:border-slate-800/80 dark:from-[#120b05] dark:via-[#090d16] dark:to-[#090d16]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
@@ -341,7 +346,6 @@ export function Paperpub({
             </div>
           </div>
 
-          {/* Interactive Real-Paper Open Book Preview (Animated Page Flip) */}
           <div className="mt-14">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -355,9 +359,7 @@ export function Paperpub({
               </span>
             </div>
 
-            {/* Hardcover Outer Binding Frame */}
             <div className="relative rounded-3xl bg-gradient-to-b from-[#2C1810] via-[#1C0F0A] to-[#120906] p-2.5 shadow-[0_28px_60px_-15px_rgba(15,23,42,0.55)] sm:p-4 dark:border dark:border-amber-900/40">
-              {/* Layered Stacked Paper Edges (Left & Right thickness effect) */}
               <div
                 className={`relative grid grid-cols-1 overflow-hidden rounded-2xl shadow-inner lg:grid-cols-2 ${
                   isFlipping
@@ -367,13 +369,11 @@ export function Paperpub({
                     : ''
                 }`}
               >
-                {/* Center Book Spine Crease Shadow (Desktop) */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-y-0 left-1/2 z-20 hidden w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-amber-950/25 to-transparent lg:block"
                 />
 
-                {/* Left Paper Leaf */}
                 <div className="real-paper-sheet relative flex min-h-[380px] flex-col justify-between border-b border-amber-900/15 p-6 text-slate-900 sm:p-9 lg:border-r lg:border-b-0">
                   <div>
                     <div className="flex items-center justify-between border-b border-amber-900/15 pb-3 font-mono text-[10px] font-bold tracking-[0.18em] text-amber-900/70 uppercase">
@@ -407,9 +407,7 @@ export function Paperpub({
                   </div>
                 </div>
 
-                {/* Right Paper Leaf with Page-Curl Corner */}
                 <div className="real-paper-sheet-right relative flex min-h-[380px] flex-col justify-between p-6 text-slate-900 sm:p-9">
-                  {/* Subtle Top-Right Curled Paper Corner */}
                   <div
                     aria-hidden
                     className="pointer-events-none absolute top-0 right-0 h-10 w-10 bg-gradient-to-bl from-amber-900/20 via-amber-100/80 to-transparent shadow-xs"
@@ -474,7 +472,6 @@ export function Paperpub({
         </div>
       </section>
 
-      {/* Complete 7-Point Paperback Publishing Guide */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -521,7 +518,6 @@ export function Paperpub({
               );
             })}
 
-            {/* Final Action Card inside Grid */}
             <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#E85D04] via-[#F48C06] to-[#C2410C] p-7 text-white shadow-xl md:col-span-2 lg:col-span-2 dark:border dark:border-[#FF7300]/40 dark:from-[#1b1006] dark:via-[#261608] dark:to-[#120b05]">
               <div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 font-mono text-xs font-bold">
@@ -541,7 +537,7 @@ export function Paperpub({
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-white/20">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/20 pt-4">
                 <button
                   type="button"
                   onClick={() => triggerPublishQuote('Start Paperback Publishing')}

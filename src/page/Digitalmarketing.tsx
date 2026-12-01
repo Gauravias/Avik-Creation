@@ -4,7 +4,6 @@ import {
   Search,
   Share2,
   MousePointerClick,
-  Users,
   Tv,
   Video,
   SearchCode,
@@ -190,7 +189,7 @@ const DIGITAL_SERVICES: DigitalServiceItem[] = [
     subtitle: 'for Your Business',
     badgeText: 'See Preview · How It Works?',
     ctaLabel: 'See Preview',
-    animType: 'lead-gen' as AnimationKind,
+    animType: 'leads',
     previewSummary:
       'Turn ad clicks into qualified business leads and direct WhatsApp/form inquiries ready for sales follow-up.',
     highlights: ['Qualified Inquiries', 'Landing Page Funnels', 'Direct Lead Capture'],
@@ -260,7 +259,6 @@ const DIGITAL_SERVICES: DigitalServiceItem[] = [
 function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
   return (
     <div className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-orange-50/60 dark:border-slate-800 dark:from-[#080c14] dark:via-[#0c1220] dark:to-[#150e07]">
-      {/* 1. Website Design & Development: Browser Window + Code/Layout Pulse */}
       {type === 'web' && (
         <div className="w-36 rounded-lg border border-slate-300 bg-white p-2 shadow-xs dark:border-slate-700 dark:bg-slate-900">
           <div className="flex items-center gap-1 border-b border-slate-200 pb-1 dark:border-slate-800">
@@ -279,19 +277,17 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 2. SEO: Magnifying Glass Scanning Search Bar */}
       {type === 'seo' && (
         <div className="flex items-center gap-3">
           <div className="w-32 rounded-full border border-emerald-500/40 bg-white px-3 py-1.5 shadow-2xs dark:bg-slate-900">
             <div className="h-1.5 w-20 rounded-full bg-emerald-500/50" />
           </div>
-          <div className="animate-bounce flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
+          <div className="flex h-9 w-9 animate-bounce items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
             <Search className="h-4 w-4" />
           </div>
         </div>
       )}
 
-      {/* 3. SMO: Social Node Share Ripples */}
       {type === 'smo' && (
         <div className="relative flex items-center justify-center">
           <span className="absolute h-14 w-14 animate-ping rounded-full border border-[#E85D04]/35 dark:border-[#FF7300]/40" />
@@ -301,7 +297,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 4. SEM: Click Cursor + Rising Bar */}
       {type === 'sem' && (
         <div className="flex items-end gap-2">
           <div className="h-5 w-3 rounded-t bg-slate-300 dark:bg-slate-700" />
@@ -311,7 +306,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 5. SMM: Social Feed Card Slide */}
       {type === 'smm' && (
         <div className="flex items-center gap-2.5 rounded-xl border border-orange-200 bg-white px-3 py-2 shadow-xs dark:border-slate-700 dark:bg-slate-900">
           <span className="h-7 w-7 animate-pulse rounded-lg bg-gradient-to-tr from-[#E85D04] to-amber-400" />
@@ -322,7 +316,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 6. Digital Advertising: Broadcast Wave */}
       {type === 'digital-ad' && (
         <div className="relative flex items-center justify-center gap-2">
           <Tv className="h-7 w-7 text-[#E85D04] dark:text-[#FF7300]" />
@@ -333,7 +326,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 7. Video Ads: Play Button Frame Beat */}
       {type === 'video' && (
         <div className="relative flex h-14 w-28 items-center justify-center rounded-xl border border-rose-500/40 bg-slate-950 text-white shadow-md">
           <span className="flex h-8 w-8 animate-ping rounded-full bg-rose-500/30" />
@@ -343,7 +335,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 8. Search Ads: Top Ranking Spotlight */}
       {type === 'search-ad' && (
         <div className="w-40 space-y-1.5 rounded-xl border border-sky-400/40 bg-white p-2.5 dark:bg-slate-900">
           <div className="flex items-center justify-between">
@@ -356,7 +347,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 9. Display Ads: Multi-Banner Grid Shuffle */}
       {type === 'display' && (
         <div className="grid grid-cols-3 gap-1.5">
           <div className="h-10 w-10 animate-pulse rounded-lg bg-[#E85D04]/25 dark:bg-[#FF7300]/30" />
@@ -366,7 +356,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 10. Mobile Marketing: Smartphone Signal Pulse */}
       {type === 'mobile' && (
         <div className="flex items-center gap-2">
           <div className="flex h-14 w-9 flex-col items-center justify-between rounded-xl border-2 border-slate-800 bg-white p-1 dark:border-slate-400 dark:bg-slate-900">
@@ -378,8 +367,7 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 11. Lead Generation: Incoming Prospect Badge */}
-      {type === 'lead-gen' && (
+      {type === 'leads' && (
         <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/35 bg-white px-3.5 py-2 shadow-2xs dark:bg-slate-900">
           <UserPlus className="h-5 w-5 animate-bounce text-emerald-600 dark:text-emerald-400" />
           <div className="text-left">
@@ -391,7 +379,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 12. Business Listing: Map Pin Drop */}
       {type === 'listing' && (
         <div className="relative flex flex-col items-center">
           <MapPin className="h-7 w-7 animate-bounce text-[#E85D04] dark:text-[#FF7300]" />
@@ -399,7 +386,6 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 13. Brand Advertisement: Brand Spotlight Aura */}
       {type === 'brand' && (
         <div className="relative flex items-center justify-center">
           <span className="absolute h-16 w-16 animate-ping rounded-full bg-amber-400/20" />
@@ -409,21 +395,18 @@ function UniqueServiceAnimation({ type }: { type: AnimationKind }) {
         </div>
       )}
 
-      {/* 14. Mobile App Promotion: App Icon Launch Lift */}
       {type === 'app' && (
         <div className="flex h-12 w-12 animate-bounce items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-[#E85D04] text-white shadow-lg">
           <AppWindow className="h-6 w-6" />
         </div>
       )}
 
-      {/* 15. Re-Marketing: Continuous Spin Loop ("Again and Again") */}
       {type === 'remarketing' && (
         <div className="relative flex items-center justify-center">
           <Repeat className="h-8 w-8 animate-spin text-[#E85D04] [animation-duration:4s] dark:text-[#FF7300]" />
         </div>
       )}
 
-      {/* 16. Email Marketing: Inbox Mail Envelope Motion */}
       {type === 'email' && (
         <div className="flex items-center gap-2 rounded-xl border border-orange-300/70 bg-white px-3.5 py-2 shadow-2xs dark:border-slate-700 dark:bg-slate-900">
           <Mail className="h-6 w-6 animate-bounce text-[#E85D04] dark:text-[#FF7300]" />
@@ -453,9 +436,9 @@ export function Digitalmarketing({
     const prevTitle = document.title;
     document.title = `Digital Marketing Service | SEO, SEM, SMM, Email, Brand & App Ads – ${companyName}`;
 
-    const setMeta = (name, content, isProp = false) => {
+    const setMeta = (name: string, content: string, isProp = false) => {
       const selector = isProp ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-      let el = document.querySelector(selector);
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (!el) {
         el = document.createElement('meta');
         if (isProp) el.setAttribute('property', name);
@@ -485,11 +468,11 @@ export function Digitalmarketing({
     );
 
     const schemaId = 'vagmine-digital-marketing-schema';
-    let script = document.getElementById(schemaId);
+    let script = document.getElementById(schemaId) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
       script.id = schemaId;
-      script.type = 'application/ld+json';
+      script.setAttribute('type', 'application/ld+json');
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify({
@@ -510,7 +493,7 @@ export function Digitalmarketing({
     };
   }, [companyName]);
 
-  const handleContactNow = (topic) => {
+  const handleContactNow = (topic: string) => {
     if (onContactAction) {
       onContactAction(topic);
       return;
@@ -526,7 +509,6 @@ export function Digitalmarketing({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
-      {/* Top Hero: Digital Marketing Service + Free SEO Tools */}
       <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-b from-[#FFF8F2] via-white to-white py-12 sm:py-16 lg:py-20 dark:border-slate-800/80 dark:from-[#120b05] dark:via-[#090d16] dark:to-[#090d16]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
@@ -545,7 +527,6 @@ export function Digitalmarketing({
               social ads, email campaigns, re-marketing, and brand growth under one roof.
             </p>
 
-            {/* Quick Free SEO Audit Bar */}
             <div className="mx-auto mt-7 flex max-w-2xl flex-col gap-2.5 rounded-2xl border border-orange-200/90 bg-white p-2.5 shadow-lg sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#0d1322]">
               <input
                 type="text"
@@ -568,7 +549,6 @@ export function Digitalmarketing({
               </button>
             </div>
 
-            {/* Primary Contact Now & Free SEO Tools Buttons */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
               <button
                 type="button"
@@ -577,6 +557,14 @@ export function Digitalmarketing({
               >
                 <span>Contact Now</span>
                 <ArrowUpRight className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate?.('/service')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3.5 text-xs font-extrabold text-slate-800 transition hover:border-[#E85D04] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <span>All Services</span>
               </button>
 
               <a
@@ -591,7 +579,6 @@ export function Digitalmarketing({
         </div>
       </section>
 
-      {/* All 16 Digital Marketing Services Grid with Individual Animations */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -621,7 +608,6 @@ export function Digitalmarketing({
                 className="group flex flex-col justify-between rounded-3xl border border-orange-100/90 bg-[#FFF8F2]/40 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#E85D04]/60 hover:shadow-xl dark:border-slate-800 dark:bg-[#0d1322]"
               >
                 <div>
-                  {/* Unique Per-Service Animation Box */}
                   <UniqueServiceAnimation type={srv.animType} />
 
                   <p className="mt-3.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#E85D04] dark:text-[#FFA600]">
@@ -637,7 +623,6 @@ export function Digitalmarketing({
                   </p>
                 </div>
 
-                {/* Action Footer: Preview / Free Tools + Contact Now */}
                 <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-4 dark:border-slate-800">
                   <button
                     type="button"
@@ -661,7 +646,6 @@ export function Digitalmarketing({
             ))}
           </div>
 
-          {/* Bottom Contact Now CTA Banner */}
           <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#E85D04] via-[#F48C06] to-[#C2410C] p-8 text-white shadow-xl sm:p-10 dark:border dark:border-[#FF7300]/30 dark:from-[#1b1006] dark:via-[#261608] dark:to-[#120b05]">
             <div className="grid items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">
@@ -693,7 +677,6 @@ export function Digitalmarketing({
         </div>
       </section>
 
-      {/* Interactive Service / Free Tools Preview Modal */}
       {previewModalService && (
         <div
           role="dialog"
