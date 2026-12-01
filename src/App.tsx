@@ -5,6 +5,15 @@ import { Home } from './page/Home';
 import { About } from './page/About';
 import { Service } from './page/Service';
 import { PublicationProcess } from './page/PublicationProcess';
+import { Bookediting } from './page/Bookediting';
+import { CoverDesign } from './page/CoverDesign';
+import { Ebookpub } from './page/Ebookpub';
+import { Paperpub } from './page/Paperpub';
+import { PrintOnDemand } from './page/printondemand';
+import { Onlinemarketing } from './page/Onlinemarketing';
+import { Authorbranding } from './page/Authorbranding';
+import { Bookcontent } from './page/Bookcontent';
+import { Digitalmarketing } from './page/Digitalmarketing';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -80,6 +89,7 @@ export function App() {
       <Navbar
         {...({
           theme,
+          whatsappNumber: WHATSAPP_NUMBER,
           onToggleTheme: toggleTheme,
           onNavigate: handleNavigate,
         } as Record<string, unknown>)}
@@ -96,6 +106,86 @@ export function App() {
             companyName="Vagmine Books"
             whatsappNumber={WHATSAPP_NUMBER}
             onSelectService={handleSelectPlan}
+          />
+        ) : currentPath === '/book-editing' ||
+          currentPath === '/professional-book-editing-services' ? (
+          <Bookediting
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            onNavigate={handleNavigate}
+            onRequestQuote={handleSelectPlan}
+          />
+        ) : currentPath === '/cover-design' ||
+          currentPath === '/book-cover-design' ||
+          currentPath === '/book-cover-design-services' ? (
+          <CoverDesign whatsappNumber={WHATSAPP_NUMBER} />
+        ) : currentPath === '/ebook-publishing' ||
+          currentPath === '/ebook' ||
+          currentPath === '/ebook-publisher' ? (
+          <Ebookpub
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            onNavigate={handleNavigate}
+            onPublishAction={handleSelectPlan}
+          />
+        ) : currentPath === '/paperback-publishing' ||
+          currentPath === '/paperback' ||
+          currentPath === '/paperback-book-publishing' ? (
+          <Paperpub
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onPublishAction={handleSelectPlan}
+          />
+        ) : currentPath === '/print-on-demand' ||
+          currentPath === '/pod' ||
+          currentPath === '/print-on-demand-book-service' ? (
+          <PrintOnDemand
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            emailAddress="jalajt41@gmail.com"
+            onNavigate={handleNavigate}
+            onActionSelect={handleSelectPlan}
+          />
+        ) : currentPath === '/online-marketing' ||
+          currentPath === '/book-marketing' ||
+          currentPath === '/author-marketing' ? (
+          <Onlinemarketing
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            onNavigate={handleNavigate}
+            onPromoteAction={handleSelectPlan}
+          />
+        ) : currentPath === '/author-branding' ||
+          currentPath === '/promote-yourself' ||
+          currentPath === '/author-brand' ? (
+          <Authorbranding
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            onNavigate={handleNavigate}
+            onPublishAction={handleSelectPlan}
+          />
+        ) : currentPath === '/book-content-writing' ||
+          currentPath === '/book-content' ||
+          currentPath === '/content-writing' ? (
+          <Bookcontent
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectService={handleSelectPlan}
+          />
+        ) : currentPath === '/digital-marketing' ||
+          currentPath === '/digital-marketing-service' ||
+          currentPath === '/seo-marketing' ? (
+          <Digitalmarketing
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onContactAction={handleSelectPlan}
           />
         ) : currentPath === '/publishing-process' || currentPath === '/process' ? (
           <PublicationProcess
