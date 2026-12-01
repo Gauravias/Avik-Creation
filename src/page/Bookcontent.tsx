@@ -15,6 +15,14 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
+export interface BookcontentProps {
+  companyName?: string;
+  whatsappNumber?: string;
+  phoneDisplay?: string;
+  onNavigate?: (path: string, sectionId?: string) => void;
+  onSelectService?: (planName: string) => void;
+}
+
 const DRAFTING_DEMOS = [
   {
     id: 'fiction',
@@ -90,10 +98,10 @@ export function Bookcontent({
   phoneDisplay = '+91 82998 90048',
   onNavigate,
   onSelectService,
-}) {
-  const [selectedGenreIdx, setSelectedGenreIdx] = useState(0);
-  const [typedLength, setTypedLength] = useState(0);
-  const [replayKey, setReplayKey] = useState(0);
+}: BookcontentProps) {
+  const [selectedGenreIdx, setSelectedGenreIdx] = useState<number>(0);
+  const [typedLength, setTypedLength] = useState<number>(0);
+  const [replayKey, setReplayKey] = useState<number>(0);
 
   const activeDraft = DRAFTING_DEMOS[selectedGenreIdx];
   const fullText = activeDraft.excerpt;
@@ -116,9 +124,9 @@ export function Bookcontent({
     const prevTitle = document.title;
     document.title = `Professional Book Content Writing Services in India | ${companyName}`;
 
-    const setMeta = (name, content, isProp = false) => {
+    const setMeta = (name: string, content: string, isProp = false) => {
       const selector = isProp ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-      let el = document.querySelector(selector);
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (!el) {
         el = document.createElement('meta');
         if (isProp) el.setAttribute('property', name);
@@ -148,11 +156,11 @@ export function Bookcontent({
     );
 
     const schemaId = 'vagmine-book-content-writing-schema';
-    let script = document.getElementById(schemaId);
+    let script = document.getElementById(schemaId) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
       script.id = schemaId;
-      script.type = 'application/ld+json';
+      script.setAttribute('type', 'application/ld+json');
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify({
@@ -174,7 +182,7 @@ export function Bookcontent({
     };
   }, [companyName, phoneDisplay]);
 
-  const handleInquiry = (topic) => {
+  const handleInquiry = (topic: string) => {
     if (onSelectService) {
       onSelectService(topic);
       return;
@@ -191,7 +199,6 @@ export function Bookcontent({
 
   return (
     <main className="min-h-screen bg-[#F7F5F0] text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
-      {/* Nib & Cursor Blink Animations */}
       <style>{`
         @keyframes cursorBlink {
           0%, 49% { opacity: 1; }
@@ -209,7 +216,6 @@ export function Bookcontent({
         }
       `}</style>
 
-      {/* Top Contact & Breadcrumb Bar */}
       <div className="border-b border-stone-200/90 bg-[#EFECE4] dark:border-slate-800 dark:bg-[#0d1322]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs sm:px-6 lg:px-8">
           <nav
@@ -245,11 +251,9 @@ export function Bookcontent({
         </div>
       </div>
 
-      {/* Split Editorial Hero + Live Book Content Drafting Animation */}
       <section className="border-b border-stone-200/80 py-12 sm:py-16 lg:py-20 dark:border-slate-800/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Left Copy */}
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-md border border-amber-700/25 bg-amber-900/5 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-widest text-amber-900 dark:border-[#FF7300]/30 dark:bg-[#FF7300]/10 dark:text-[#FFA600]">
                 <BookOpen className="h-3.5 w-3.5" />
@@ -301,10 +305,8 @@ export function Bookcontent({
               </div>
             </div>
 
-            {/* Right Column: Live Animated Manuscript Writing Desk */}
             <div className="lg:col-span-6">
               <div className="rounded-2xl border border-stone-300/90 bg-white p-5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.18)] sm:p-7 dark:border-slate-800 dark:bg-[#0d1322]">
-                {/* Genre Switcher Tabs */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4 dark:border-slate-800">
                   <div className="flex flex-wrap gap-1.5">
                     {DRAFTING_DEMOS.map((demo, idx) => {
@@ -337,20 +339,17 @@ export function Bookcontent({
                   </button>
                 </div>
 
-                {/* Animated Ruled Manuscript Sheet */}
                 <div className="relative mt-5 min-h-[245px] rounded-xl border border-amber-900/15 bg-[#FFFDF8] p-5 text-slate-900 shadow-inner sm:p-6 dark:border-slate-800 dark:bg-[#080c14] dark:text-slate-100">
                   <div className="flex items-center justify-between border-b border-amber-900/10 pb-2.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-900/75 dark:text-[#FFA600]">
                     <span>{activeDraft.chapterTitle}</span>
                     <span>{progressPercent}% Drafted</span>
                   </div>
 
-                  {/* Live Typed Prose + Blinking Cursor */}
                   <p className="mt-4 font-serif text-sm leading-8 text-slate-800 sm:text-base dark:text-slate-200">
                     {fullText.slice(0, typedLength)}
                     <span className="animate-writing-cursor ml-0.5 inline-block h-5 w-0.5 translate-y-1 bg-[#B45309] dark:bg-[#FF7300]" />
                   </p>
 
-                  {/* Animated Writing Pen Indicator */}
                   <div className="mt-5 flex items-center justify-between border-t border-amber-900/10 pt-3">
                     <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400">
                       <span className="animate-pen-nib inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-[#B45309] dark:bg-[#FF7300]/15 dark:text-[#FFA600]">
@@ -374,7 +373,6 @@ export function Bookcontent({
         </div>
       </section>
 
-      {/* Why Choose Our Book Content Writing Services (Points 1 to 7) */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
@@ -414,7 +412,6 @@ export function Bookcontent({
               );
             })}
 
-            {/* Supporting & Closing Card spanning remaining grid space */}
             <div className="flex flex-col justify-between rounded-2xl border border-amber-900/20 bg-[#EFECE4] p-7 md:col-span-2 lg:col-span-2 dark:border-slate-800 dark:bg-[#0d1322]">
               <div>
                 <h3 className="font-serif text-xl font-black text-slate-950 sm:text-2xl dark:text-white">
@@ -429,7 +426,7 @@ export function Bookcontent({
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-stone-300/80 dark:border-slate-800">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-stone-300/80 pt-4 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => handleInquiry('Discuss My Book Content Writing Project')}

@@ -87,12 +87,10 @@ export function App() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-white text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
       <Navbar
-        {...({
-          theme,
-          whatsappNumber: WHATSAPP_NUMBER,
-          onToggleTheme: toggleTheme,
-          onNavigate: handleNavigate,
-        } as Record<string, unknown>)}
+        theme={theme}
+        whatsappNumber={WHATSAPP_NUMBER}
+        onToggleTheme={toggleTheme}
+        onNavigate={handleNavigate}
       />
       <main className="flex-1">
         {currentPath === '/about' ? (

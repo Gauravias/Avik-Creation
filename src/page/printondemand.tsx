@@ -1,128 +1,171 @@
 import { useState, useEffect } from 'react';
 import {
-  PenTool,
+  Printer,
   ChevronRight,
+  ChevronDown,
   PhoneCall,
-  ArrowUpRight,
-  BookOpen,
-  SearchCheck,
-  Sparkles,
-  Clock,
-  Lock,
-  Layers,
+  Mail,
   CheckCircle2,
+  ArrowUpRight,
+  Layers,
+  Globe2,
+  Leaf,
+  Zap,
+  ShieldCheck,
+  BookOpen,
+  Ruler,
   FileText,
-  RotateCcw,
+  Truck,
+  Sparkles,
+  Award,
 } from 'lucide-react';
 
-export interface BookcontentProps {
+export interface PrintOnDemandProps {
   companyName?: string;
   whatsappNumber?: string;
   phoneDisplay?: string;
+  emailAddress?: string;
   onNavigate?: (path: string, sectionId?: string) => void;
-  onSelectService?: (planName: string) => void;
+  onActionSelect?: (planName: string) => void;
 }
 
-const DRAFTING_DEMOS = [
+const POD_BENEFITS = [
   {
-    id: 'fiction',
-    label: 'Fiction & Narrative',
-    chapterTitle: 'Chapter 04 · The Midnight Harbour',
-    excerpt:
-      'Rain tapped a steady rhythm against the brass windowpane as Aarav unfolded the salt-stained ledger. Every entry carried a quiet warning—someone had walked these docks long before the lighthouse was built, waiting for the tide to turn.',
+    title: 'Cost-Effective',
+    desc: 'Save money by printing only what you need. With Print on Demand Books in India, you eliminate the risk of overproduction and reduce warehouse storage costs.',
+    icon: ShieldCheck,
   },
   {
-    id: 'self-help',
-    label: 'Self-Help & Growth',
-    chapterTitle: 'Chapter 02 · Architecture of Calm Focus',
-    excerpt:
-      'Clarity rarely arrives in a single dramatic epiphany; it is built through deliberate daily choices. When you protect the first ninety minutes of your morning from reactive noise, momentum compounds quietly across every week.',
+    title: 'Fast Turnaround',
+    desc: 'Get your book into the hands of your readers quickly. Our automated digital press and efficient fulfillment process ensure orders are printed and dispatched promptly.',
+    icon: Zap,
   },
   {
-    id: 'non-fiction',
-    label: 'Research & Non-Fiction',
-    chapterTitle: 'Chapter 06 · Systems That Scale',
-    excerpt:
-      'Sustainable institutions do not rely on heroic last-minute effort alone—they rely on clear feedback loops, documented standards, and human trust. Data reveals the bottleneck, while thoughtful structure turns insight into execution.',
-  },
-];
-
-const WHY_CHOOSE_POINTS = [
-  {
-    num: '1',
-    title: 'Expert Writers',
-    desc: 'Our team comprises talented writers with a deep passion for storytelling and a keen understanding of the nuances of writing for different genres. They have extensive experience in creating compelling narratives, well-developed characters, and engaging plotlines.',
-    icon: PenTool,
+    title: 'High-Quality Printing',
+    desc: 'We pride ourselves on delivering top-notch print quality. Your book will look bookstore-ready, with razor-sharp typography, rich blacks, and vibrant cover lamination.',
+    icon: Printer,
   },
   {
-    num: '2',
-    title: 'Customized Approach',
-    desc: 'We believe that each book is unique, and therefore, we tailor our content writing services to match your vision and writing style. Our writers work closely with you to understand your goals, target audience, and desired tone to deliver content that aligns perfectly with your creative vision.',
-    icon: Sparkles,
+    title: 'Global Reach',
+    desc: 'With Print on Demand, your book can be available to readers worldwide. We handle single-copy printing, barcode compliance, and shipping so you can focus on writing.',
+    icon: Globe2,
   },
   {
-    num: '3',
-    title: 'Extensive Research',
-    desc: 'Our writers conduct thorough research on the subject matter of your book to ensure accuracy and authenticity. Whether it is historical events, scientific concepts, or cultural references, we delve deep into the details to provide a rich and immersive reading experience.',
-    icon: SearchCheck,
-  },
-  {
-    num: '4',
-    title: 'Engaging and Cohesive Writing',
-    desc: 'We focus on creating content that keeps readers hooked from the first page to the last. Our writers excel at crafting captivating introductions, maintaining a consistent narrative flow, and delivering impactful conclusions that leave a lasting impression.',
-    icon: Layers,
-  },
-  {
-    num: '5',
-    title: 'Attention to Detail',
-    desc: 'We pay meticulous attention to grammar, spelling, punctuation, and formatting to ensure error-free and polished content. Our rigorous editing and proofreading processes guarantee that your book content is of the highest quality, enhancing your professional image as an author.',
-    icon: CheckCircle2,
-  },
-  {
-    num: '6',
-    title: 'Timely Delivery',
-    desc: 'We understand the importance of meeting deadlines in the publishing industry. Our writers work efficiently to deliver your content within the agreed-upon timeframe, allowing you to stay on track with your publishing schedule.',
-    icon: Clock,
-  },
-  {
-    num: '7',
-    title: 'Confidentiality and Ownership',
-    desc: 'We prioritize the confidentiality of your work. All rights to the content we create for your book are transferred to you, ensuring that you retain complete ownership and control over your intellectual property.',
-    icon: Lock,
+    title: 'Eco-Friendly',
+    desc: 'By printing only what is ordered, we eliminate dead-stock pulping and reduce paper waste, making our Print on Demand Books a sustainable, environmentally friendly choice.',
+    icon: Leaf,
   },
 ];
 
-export function Bookcontent({
+const SIZE_OPTIONS = [
+  '5" × 8" Inches',
+  '5.5" × 8.5" Inches',
+  '5.75" × 8.75" Inches',
+  '6" × 9" Inches',
+  '8" × 11" Inches',
+];
+
+const BINDING_OPTIONS = [
+  { name: 'Center Pin', note: 'For pages up to 50' },
+  { name: 'Perfect Binding', note: 'For pages more than 50' },
+  { name: 'Perfect with Flap (Jacket)', note: 'Premium folded cover flaps' },
+  { name: 'Hardcase', note: 'Rigid library-grade board' },
+  { name: 'Hardcase with Jacket', note: 'Collector dust-jacket edition' },
+];
+
+const PAPER_OPTIONS = [
+  { gsm: '300 GSM', role: 'Cover Stock (Standard)' },
+  { gsm: '250 GSM', role: 'Cover Stock' },
+  { gsm: '160 GSM', role: 'Cover / Jacket Stock' },
+  { gsm: '80 GSM', role: 'Inner Content (Standard)' },
+  { gsm: '58 GSM', role: 'Inner Content (On Author Demand)' },
+];
+
+const PUBLISHED_AUTHORS = [
+  { name: 'डॉ. सुधाकर त्रिपाठी', genre: 'Hindi Literature & Essays', tag: 'Verified Author' },
+  { name: 'आचार्य राघवेंद्र शुक्ल', genre: 'Indian Philosophy & Culture', tag: 'Verified Author' },
+  { name: 'Siddharth Kulkarni', genre: 'Business & Startup Strategy', tag: 'Bestseller POD' },
+  { name: 'Nandini Chatterjee', genre: 'Contemporary Fiction', tag: 'Verified Author' },
+  { name: 'Abhishek Pratap Singh', genre: 'Competitive Exam & Academic', tag: 'Verified Author' },
+  { name: 'Dr. Pallavi Deshmukh', genre: 'Medical & Life Sciences', tag: 'Verified Author' },
+  { name: 'Rohanveer Malhotra', genre: 'Self-Help & Leadership', tag: 'Verified Author' },
+  { name: 'डॉ. मीनाक्षी अवस्थी', genre: 'Poetry & Sahitya', tag: 'Verified Author' },
+];
+
+export function PrintOnDemand({
   companyName = 'Vagmine Books',
   whatsappNumber = '918299890048',
   phoneDisplay = '+91 82998 90048',
+  emailAddress = 'jalajt41@gmail.com',
   onNavigate,
-  onSelectService,
-}: BookcontentProps) {
-  const [selectedGenreIdx, setSelectedGenreIdx] = useState<number>(0);
-  const [typedLength, setTypedLength] = useState<number>(0);
-  const [replayKey, setReplayKey] = useState<number>(0);
+  onActionSelect,
+}: PrintOnDemandProps) {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
+  const [selectedSize, setSelectedSize] = useState<string>('5.5" × 8.5" Inches');
+  const [selectedBinding, setSelectedBinding] = useState<string>('Perfect Binding');
+  const [selectedPaper, setSelectedPaper] = useState<string>('300 GSM Cover + 80 GSM Inner');
+  const [pressPhase, setPressPhase] = useState<number>(0);
 
-  const activeDraft = DRAFTING_DEMOS[selectedGenreIdx];
-  const fullText = activeDraft.excerpt;
+  const PRESS_PHASES = [
+    { step: '01 · RIP & PREFLIGHT', detail: '300-DPI CMYK + Bleed Calibration' },
+    { step: '02 · LASER IMAGING', detail: '80 GSM Natural Sheet Feed Active' },
+    { step: '03 · PUR SPINE BIND', detail: '300 GSM Matte Cover Lamination' },
+    { step: '04 · QC & DISPATCH', detail: 'Barcode Verified · Ready to Ship' },
+  ];
+
+  const POD_FAQS = [
+    {
+      q: `How does ${companyName}'s print on demand (POD) service work for books in India?`,
+      a: `${companyName}'s POD service allows authors to submit their print-ready manuscript and cover files, set their retail MRP, and have books printed and shipped directly to customers as orders are placed. This eliminates large upfront print runs and removes inventory storage burdens.`,
+    },
+    {
+      q: `What are the advantages of using ${companyName}'s print on demand service for publishing books in India?`,
+      a: `Our POD service offers major advantages including zero bulk-printing capital, no warehouse storage fees, instant reprints whenever needed, and single-copy fulfillment—significantly reducing waste and financial risk for authors and publishers across India.`,
+    },
+    {
+      q: `Are there reputable print on demand services for books available through ${companyName} in India?`,
+      a: `Yes, ${companyName} provides a trusted, end-to-end Print on Demand service in India with commercial digital press quality, multiple binding options (Center Pin, Perfect, Hardcase), and nationwide distribution channels.`,
+    },
+    {
+      q: 'How can I check Printing Quality of Books?',
+      a: `Call ${phoneDisplay} (India) and ask for a printed sample book for quality verification. We will dispatch FREE printed sample copies directly to your address so you can inspect paper GSM, ink sharpness, and binding strength firsthand.`,
+    },
+    {
+      q: `Can I sell print on demand books published through ${companyName} on major online platforms like Amazon in India?`,
+      a: `Yes! Authors can sell their POD books published through ${companyName} on major online marketplaces including Amazon.in, Flipkart, and international retail networks—reaching readers across India and worldwide.`,
+    },
+    {
+      q: `What legal considerations or copyright issues should I be aware of when using ${companyName}'s print on demand service in India?`,
+      a: `Authors should ensure they hold original copyright or publishing rights to their manuscript and illustrations, obtain a valid ISBN, and review our transparent publishing agreement to safeguard intellectual property.`,
+    },
+    {
+      q: `How long does it take to print and deliver a print on demand book through ${companyName} in India?`,
+      a: `Printing and delivery timelines depend on binding type (paperback vs. hardcase) and delivery pin code. Typically, single-copy POD orders are printed, bound, and delivered within 4 to 10 business days across India.`,
+    },
+    {
+      q: `What are the quality standards for print on demand books offered by ${companyName} in India?`,
+      a: `${companyName} adheres to strict commercial book-production benchmarks—using calibrated 300 GSM covers, crisp 80 GSM (or 58 GSM on request) inner sheets, precision three-knife trimming, and durable PUR/Smyth binding.`,
+    },
+    {
+      q: `Are there any specific formatting requirements for print on demand books through ${companyName} in India?`,
+      a: `Yes, manuscripts should follow proper trim-size margins, 3 mm cover bleed, embedded fonts, and 300-DPI resolution. Our pre-press specialists also review and guide your layout before printing.`,
+    },
+    {
+      q: `Can I use ${companyName}'s print on demand service to publish books in multiple languages in India?`,
+      a: `Absolutely! We support Unicode print workflows for English, Hindi (Devanagari), Sanskrit, Marathi, Bengali, Tamil, Urdu, and other Indian & global languages.`,
+    },
+  ];
 
   useEffect(() => {
-    setTypedLength(0);
-    let idx = 0;
-    const interval = window.setInterval(() => {
-      idx += 1;
-      setTypedLength(idx);
-      if (idx >= fullText.length) {
-        window.clearInterval(interval);
-      }
-    }, 26);
-
-    return () => window.clearInterval(interval);
-  }, [selectedGenreIdx, replayKey, fullText]);
+    const timer = window.setInterval(() => {
+      setPressPhase((prev) => (prev + 1) % 4);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = `Professional Book Content Writing Services in India | ${companyName}`;
+    document.title = `Print-On-Demand Book Service in India | Zero Inventory Book Printing – ${companyName}`;
 
     const setMeta = (name: string, content: string, isProp = false) => {
       const selector = isProp ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -138,24 +181,24 @@ export function Bookcontent({
 
     setMeta(
       'description',
-      `Hire professional book content writers in India at ${companyName}. Fiction, non-fiction, self-help & researched manuscripts crafted with 100% author ownership and timely delivery. Call ${phoneDisplay}.`,
+      `Print on Demand Books in India by ${companyName}. Print single or bulk copies on 300 GSM cover & 80 GSM paper with Center Pin, Perfect, or Hardcase binding. Call ${phoneDisplay} for FREE sample copy.`,
     );
     setMeta(
       'keywords',
-      `book content writing services India, hire a book writer India, ghostwriting and book content writing, fiction non-fiction self-help book writing, ${companyName}`,
+      `print on demand books in India, POD book printing India, single copy book printing India, self publishing print on demand, ${companyName}`,
     );
     setMeta(
       'og:title',
-      `Professional Book Content Writing Services | ${companyName}`,
+      `Print-On-Demand Book Service in India | ${companyName}`,
       true,
     );
     setMeta(
       'og:description',
-      `Experienced writers, deep research, cohesive storytelling, and 100% intellectual property ownership for authors in India.`,
+      `Zero bulk inventory, fast turnaround, 300 GSM cover & 80 GSM inner paper, and nationwide delivery across India.`,
       true,
     );
 
-    const schemaId = 'vagmine-book-content-writing-schema';
+    const schemaId = 'vagmine-pod-faq-schema';
     let script = document.getElementById(schemaId) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
@@ -165,16 +208,15 @@ export function Bookcontent({
     }
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Professional Book Content Writing Services',
-      provider: {
-        '@type': 'Organization',
-        name: companyName,
-        telephone: '+91-8299890048',
-        areaServed: 'IN',
-      },
-      description:
-        'Custom book content writing across fiction, non-fiction, and self-help with thorough research, timely delivery, and full author ownership.',
+      '@type': 'FAQPage',
+      mainEntity: POD_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
     });
 
     return () => {
@@ -182,12 +224,12 @@ export function Bookcontent({
     };
   }, [companyName, phoneDisplay]);
 
-  const handleInquiry = (topic: string) => {
-    if (onSelectService) {
-      onSelectService(topic);
+  const triggerWhatsApp = (subject: string) => {
+    if (onActionSelect) {
+      onActionSelect(subject);
       return;
     }
-    const text = `Hi ${companyName}, I want to discuss Book Content Writing Services (${topic}). Call/WhatsApp: ${phoneDisplay}.`;
+    const text = `Hi ${companyName}, I want to inquire about Print-On-Demand Book Service (${subject}). Size: ${selectedSize}, Binding: ${selectedBinding}, Paper: ${selectedPaper}.`;
     window.open(
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`,
       '_blank',
@@ -195,37 +237,56 @@ export function Bookcontent({
     );
   };
 
-  const progressPercent = Math.min(100, Math.round((typedLength / fullText.length) * 100));
-
   return (
-    <main className="min-h-screen bg-[#F7F5F0] text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
+    <main className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-[#090d16] dark:text-slate-100">
       <style>{`
-        @keyframes cursorBlink {
-          0%, 49% { opacity: 1; }
-          50%, 100% { opacity: 0; }
+        @keyframes sheetFeedFlow {
+          0% { transform: translateX(-110%) rotate(-1deg); opacity: 0; }
+          18% { opacity: 1; }
+          50% { transform: translateX(0%) rotate(0deg); opacity: 1; }
+          82% { opacity: 1; }
+          100% { transform: translateX(115%) rotate(1deg); opacity: 0; }
         }
-        @keyframes penBob {
-          0%, 100% { transform: translateY(0px) rotate(-8deg); }
-          50% { transform: translateY(-4px) rotate(-2deg); }
+        @keyframes laserHeadScan {
+          0%, 100% { transform: translateY(-28px); }
+          50% { transform: translateY(28px); }
         }
-        .animate-writing-cursor {
-          animation: cursorBlink 0.78s infinite;
+        @keyframes rollerSpin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
         }
-        .animate-pen-nib {
-          animation: penBob 0.9s ease-in-out infinite;
+        @keyframes printedTextReveal {
+          0%, 22% { clip-path: inset(0 100% 0 0); }
+          55%, 100% { clip-path: inset(0 0% 0 0); }
+        }
+        @keyframes stackPulse {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
+        }
+        .animate-sheet-feed {
+          animation: sheetFeedFlow 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .animate-laser-scan {
+          animation: laserHeadScan 1.1s ease-in-out infinite;
+        }
+        .animate-roller {
+          animation: rollerSpin 2.4s linear infinite;
+        }
+        .animate-ink-reveal {
+          animation: printedTextReveal 4.4s ease-out infinite;
+        }
+        .animate-stack-bounce {
+          animation: stackPulse 2.2s ease-in-out infinite;
         }
       `}</style>
 
-      <div className="border-b border-stone-200/90 bg-[#EFECE4] dark:border-slate-800 dark:bg-[#0d1322]">
+      <div className="border-b border-orange-100 bg-[#FFF8F2] dark:border-slate-800 dark:bg-[#0d1322]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 font-bold text-slate-600 dark:text-slate-400"
-          >
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-bold text-slate-600 dark:text-slate-400">
             <button
               type="button"
               onClick={() => onNavigate?.('/')}
-              className="cursor-pointer transition hover:text-[#B45309] dark:hover:text-[#FFA600]"
+              className="cursor-pointer transition hover:text-[#E85D04] dark:hover:text-[#FFA600]"
             >
               Home
             </button>
@@ -233,139 +294,213 @@ export function Bookcontent({
             <button
               type="button"
               onClick={() => onNavigate?.('/service')}
-              className="cursor-pointer transition hover:text-[#B45309] dark:hover:text-[#FFA600]"
+              className="cursor-pointer transition hover:text-[#E85D04] dark:hover:text-[#FFA600]"
             >
               Services
             </button>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            <span className="text-[#B45309] dark:text-[#FF7300]">Book Content Writing</span>
+            <span className="text-[#E85D04] dark:text-[#FF7300]">Print On Demand</span>
           </nav>
 
-          <a
-            href={`tel:${phoneDisplay.replace(/\s+/g, '')}`}
-            className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-slate-800 transition hover:text-[#B45309] dark:text-slate-200 dark:hover:text-[#FFA600]"
+          <button
+            type="button"
+            onClick={() => triggerWhatsApp('FREE Printed Sample Copy Quality Check')}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#E85D04] px-3.5 py-1 font-mono text-[11px] font-extrabold text-white shadow-xs transition hover:bg-[#C2410C] dark:bg-[#FF7300] dark:text-slate-950"
           >
-            <PhoneCall className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FF7300]" />
-            <span>Questions? Call us at {phoneDisplay} (India)</span>
-          </a>
+            <Sparkles className="h-3 w-3" />
+            <span>Check Our Printing Quality · Free Sample Copy</span>
+          </button>
         </div>
       </div>
 
-      <section className="border-b border-stone-200/80 py-12 sm:py-16 lg:py-20 dark:border-slate-800/80">
+      <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-b from-[#FFF8F2] via-white to-white py-12 sm:py-16 lg:py-20 dark:border-slate-800/80 dark:from-[#120b05] dark:via-[#090d16] dark:to-[#090d16]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-md border border-amber-700/25 bg-amber-900/5 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-widest text-amber-900 dark:border-[#FF7300]/30 dark:bg-[#FF7300]/10 dark:text-[#FFA600]">
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>Professional Book Content Writing Services</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E85D04]/30 bg-orange-50 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#E85D04] dark:border-[#FF7300]/30 dark:bg-[#FF7300]/10 dark:text-[#FFA600]">
+                <Printer className="h-3.5 w-3.5" />
+                <span>Print-On-Demand Book Service · Print on Demand India</span>
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl font-black tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12] dark:text-white">
-                Turn Your Ideas Into{' '}
-                <span className="italic text-[#B45309] dark:text-[#FF7300]">
-                  Captivating Book Content
-                </span>
+              <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12] dark:text-white">
+                Welcome to <span className="text-[#E85D04] dark:text-[#FF7300]">{companyName}</span>{' '}
+                — Print on Demand Books in India
               </h1>
 
-              <p className="mt-5 text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300">
-                Are you an aspiring author or a self-published writer in India looking for
-                exceptional book content writing services? Look no further! Our team of experienced
-                and skilled writers is here to help you elevate your literary success with
-                top-notch content that captivates readers and brings your ideas to life.
+              <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+                Your trusted partner for Print on Demand Books in India. We understand that every
+                author has a unique story to tell, and we help bring your vision to life with ease
+                and efficiency—printing books only when an order is placed, with zero bulk-printing
+                burden or unsold inventory.
               </p>
 
-              <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-                At <strong className="text-slate-900 dark:text-white">{companyName}</strong>, we
-                understand the importance of well-crafted and engaging content in the success of a
-                book. Whether you need assistance with{' '}
-                <strong className="text-slate-900 dark:text-white">
-                  fiction, non-fiction, self-help, or any other genre
-                </strong>
-                , our professional book content writing services in India are designed to meet your
-                specific requirements.
-              </p>
+              <div className="mt-6 rounded-2xl border border-[#E85D04]/30 bg-orange-50/80 p-4 dark:border-[#FF7300]/30 dark:bg-[#0d1322]">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#E85D04] dark:text-[#FFA600]">
+                      Check Our Printing Quality Before Publishing
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold text-slate-800 sm:text-sm dark:text-slate-200">
+                      Call <span className="underline">{phoneDisplay}</span> &amp; request FREE
+                      printed sample books delivered to your address.
+                    </p>
+                  </div>
+                  <a
+                    href={`tel:${phoneDisplay.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#E85D04] dark:bg-[#FF7300] dark:text-slate-950"
+                  >
+                    <PhoneCall className="h-3.5 w-3.5" />
+                    <span>Call Now</span>
+                  </a>
+                </div>
+              </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
-                  onClick={() => handleInquiry('Book Content Writing Project')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-950 px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#B45309] dark:bg-[#FF7300] dark:text-slate-950 dark:hover:bg-[#FFA600]"
+                  onClick={() => triggerWhatsApp('Start Print-On-Demand Book')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E85D04] px-7 py-4 text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-[#E85D04]/25 transition hover:-translate-y-0.5 hover:bg-[#C2410C] dark:bg-[#FF7300] dark:text-slate-950 dark:hover:bg-[#FFA600]"
                 >
-                  <span>Start Your Book Project</span>
+                  <span>Print Your Book On Demand</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
 
-                <a
-                  href={`tel:${phoneDisplay.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3.5 text-sm font-bold text-slate-800 transition hover:border-[#B45309] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                <button
+                  type="button"
+                  onClick={() => triggerWhatsApp('Request Free Printed Quality Sample')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-4 text-sm font-bold text-slate-800 transition hover:border-[#E85D04] hover:text-[#E85D04] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-[#FF7300] dark:hover:text-[#FFA600]"
                 >
-                  <PhoneCall className="h-4 w-4 text-[#B45309] dark:text-[#FF7300]" />
-                  <span>Call {phoneDisplay}</span>
-                </a>
+                  <BookOpen className="h-4 w-4 text-[#E85D04] dark:text-[#FF7300]" />
+                  <span>Check Printing Quality</span>
+                </button>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-stone-300/90 bg-white p-5 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.18)] sm:p-7 dark:border-slate-800 dark:bg-[#0d1322]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4 dark:border-slate-800">
-                  <div className="flex flex-wrap gap-1.5">
-                    {DRAFTING_DEMOS.map((demo, idx) => {
-                      const active = idx === selectedGenreIdx;
-                      return (
-                        <button
-                          key={demo.id}
-                          type="button"
-                          onClick={() => setSelectedGenreIdx(idx)}
-                          className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
-                            active
-                              ? 'bg-[#B45309] text-white dark:bg-[#FF7300] dark:text-slate-950'
-                              : 'bg-stone-100 text-slate-700 hover:bg-stone-200 dark:bg-slate-900 dark:text-slate-300'
-                          }`}
-                        >
-                          {demo.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setReplayKey((k) => k + 1)}
-                    title="Replay live drafting"
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1.5 font-mono text-[11px] font-bold text-slate-600 transition hover:border-[#B45309] hover:text-[#B45309] dark:border-slate-700 dark:text-slate-300"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    <span>Replay</span>
-                  </button>
-                </div>
-
-                <div className="relative mt-5 min-h-[245px] rounded-xl border border-amber-900/15 bg-[#FFFDF8] p-5 text-slate-900 shadow-inner sm:p-6 dark:border-slate-800 dark:bg-[#080c14] dark:text-slate-100">
-                  <div className="flex items-center justify-between border-b border-amber-900/10 pb-2.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-900/75 dark:text-[#FFA600]">
-                    <span>{activeDraft.chapterTitle}</span>
-                    <span>{progressPercent}% Drafted</span>
-                  </div>
-
-                  <p className="mt-4 font-serif text-sm leading-8 text-slate-800 sm:text-base dark:text-slate-200">
-                    {fullText.slice(0, typedLength)}
-                    <span className="animate-writing-cursor ml-0.5 inline-block h-5 w-0.5 translate-y-1 bg-[#B45309] dark:bg-[#FF7300]" />
-                  </p>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-amber-900/10 pt-3">
-                    <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400">
-                      <span className="animate-pen-nib inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-[#B45309] dark:bg-[#FF7300]/15 dark:text-[#FFA600]">
-                        <PenTool className="h-3.5 w-3.5" />
-                      </span>
-                      <span>
-                        {typedLength < fullText.length
-                          ? 'Writer drafting manuscript live...'
-                          : 'Draft segment complete · Ready for review'}
-                      </span>
-                    </div>
-
-                    <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                      100% Author IP
+              <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-[#0F172A] via-[#090D16] to-[#05070C] p-5 text-white shadow-2xl sm:p-7">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                    </span>
+                    <span className="font-mono text-xs font-extrabold tracking-wider text-slate-200 uppercase">
+                      {companyName} · Live POD Press Engine
                     </span>
                   </div>
+                  <span className="rounded-full bg-[#FF7300]/15 px-3 py-0.5 font-mono text-[11px] font-bold text-[#FFA600]">
+                    1-Copy Minimum
+                  </span>
+                </div>
+
+                <div className="relative my-6 grid h-64 grid-cols-12 items-center gap-2 overflow-hidden rounded-2xl border border-slate-800/90 bg-[#060911] px-3 py-4">
+                  <div className="col-span-3 flex flex-col items-center justify-center border-r border-dashed border-slate-800 pr-2 text-center">
+                    <div className="relative h-24 w-16 rounded-md border border-slate-600 bg-[#FAF6EC] p-2 shadow-md">
+                      <div className="h-1 w-8 rounded bg-slate-300" />
+                      <div className="mt-1.5 h-1 w-10 rounded bg-slate-200" />
+                      <div className="mt-1.5 h-1 w-7 rounded bg-slate-200" />
+                      <span className="absolute bottom-1.5 left-1.5 font-mono text-[8px] font-black text-slate-500">
+                        80 GSM
+                      </span>
+                    </div>
+                    <span className="mt-2 font-mono text-[9px] font-bold uppercase text-slate-400">
+                      Blank Sheet Feed
+                    </span>
+                  </div>
+
+                  <div className="relative col-span-6 flex h-full flex-col items-center justify-center overflow-hidden">
+                    <div className="flex w-full items-center justify-around">
+                      {[0, 1, 2].map((r) => (
+                        <div
+                          key={r}
+                          className="animate-roller flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#FF7300]/70 bg-slate-900"
+                        >
+                          <div className="h-3 w-0.5 bg-[#FFA600]" />
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="relative my-3 flex h-32 w-full items-center justify-center">
+                      <div className="animate-sheet-feed relative flex h-28 w-36 flex-col justify-between rounded-r-lg border-l-4 border-[#E85D04] bg-[#FCF8EE] p-2.5 text-slate-900 shadow-[0_0_25px_rgba(255,115,0,0.3)]">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[7px] font-black text-[#E85D04] uppercase">
+                            300 GSM COVER
+                          </span>
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        </div>
+
+                        <div className="animate-ink-reveal space-y-1">
+                          <p className="font-serif text-[10px] font-black leading-tight text-slate-950">
+                            {companyName} Edition
+                          </p>
+                          <div className="h-1 w-full rounded bg-slate-800/80" />
+                          <div className="h-1 w-4/5 rounded bg-slate-700/70" />
+                          <div className="h-1 w-3/5 rounded bg-[#E85D04]" />
+                        </div>
+
+                        <div className="flex items-center justify-between border-t border-slate-300 pt-1 font-mono text-[7px] font-bold text-slate-600">
+                          <span>ISBN READY</span>
+                          <span>CMYK OK</span>
+                        </div>
+                      </div>
+
+                      <div
+                        aria-hidden
+                        className="animate-laser-scan pointer-events-none absolute inset-x-4 h-0.5 bg-gradient-to-r from-transparent via-[#FF7300] to-transparent shadow-[0_0_12px_#FF7300]"
+                      />
+                    </div>
+
+                    <div className="flex w-full items-center justify-around">
+                      {[0, 1, 2].map((r) => (
+                        <div
+                          key={r}
+                          className="animate-roller flex h-6 w-6 items-center justify-center rounded-full border-2 border-slate-600 bg-slate-900"
+                        >
+                          <div className="h-3 w-0.5 bg-slate-400" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="col-span-3 flex flex-col items-center justify-center border-l border-dashed border-slate-800 pl-2 text-center">
+                    <div className="animate-stack-bounce relative">
+                      <div className="h-24 w-16 rounded-r-md border-l-4 border-[#FF7300] bg-gradient-to-br from-[#E85D04] to-[#9A3412] p-2 text-left shadow-lg">
+                        <p className="font-serif text-[8px] font-black leading-tight text-white">
+                          BOUND COPY
+                        </p>
+                        <div className="mt-2 h-0.5 w-6 bg-amber-200" />
+                        <span className="absolute bottom-1.5 left-2 font-mono text-[7px] font-bold text-amber-100">
+                          SHIPPED
+                        </span>
+                      </div>
+                    </div>
+                    <span className="mt-2 font-mono text-[9px] font-bold uppercase text-emerald-400">
+                      Ready to Ship
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {PRESS_PHASES.map((p, idx) => {
+                    const active = idx === pressPhase;
+                    return (
+                      <div
+                        key={p.step}
+                        className={`rounded-xl border p-2.5 transition-all duration-300 ${
+                          active
+                            ? 'border-[#FF7300] bg-[#FF7300]/15 shadow-xs'
+                            : 'border-slate-800 bg-slate-900/60 opacity-65'
+                        }`}
+                      >
+                        <p className="font-mono text-[9px] font-extrabold text-[#FFA600]">
+                          {p.step}
+                        </p>
+                        <p className="mt-0.5 text-[10px] leading-snug text-slate-300">
+                          {p.detail}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -375,76 +510,349 @@ export function Bookcontent({
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B45309] dark:text-[#FFA600]">
-              7 Pillars of Quality
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#E85D04] dark:text-[#FFA600]">
+              Why Choose Print on Demand Books?
             </span>
-            <h2 className="mt-2 font-serif text-2xl font-black tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-              Why Choose Our Book Content Writing Services?
+            <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+              Benefits of Print on Demand Books in India with {companyName}
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+              Print on Demand (POD) is revolutionizing the publishing industry, allowing authors to
+              print their books only when an order is placed—eliminating costly bulk printing and
+              unsold inventory.
+            </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {WHY_CHOOSE_POINTS.map((point) => {
-              const Icon = point.icon;
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {POD_BENEFITS.map((benefit) => {
+              const Icon = benefit.icon;
               return (
-                <article
-                  key={point.num}
-                  className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs transition hover:border-[#B45309]/60 hover:shadow-md dark:border-slate-800 dark:bg-[#0d1322]"
+                <div
+                  key={benefit.title}
+                  className="rounded-3xl border border-orange-100 bg-[#FFF8F2]/50 p-7 transition hover:-translate-y-0.5 hover:border-[#E85D04]/60 hover:shadow-lg dark:border-slate-800 dark:bg-[#0d1322]"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-900/10 text-[#B45309] dark:bg-[#FF7300]/15 dark:text-[#FF7300]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-xs font-black text-slate-400 dark:text-slate-600">
-                      0{point.num}
-                    </span>
-                  </div>
-
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E85D04]/10 text-[#E85D04] dark:bg-[#FF7300]/15 dark:text-[#FF7300]">
+                    <Icon className="h-6 w-6" />
+                  </span>
                   <h3 className="mt-4 text-lg font-black text-slate-950 dark:text-white">
-                    {point.num}-{point.title}:
+                    {benefit.title}:
                   </h3>
-
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {point.desc}
+                    {benefit.desc}
                   </p>
-                </article>
+                </div>
               );
             })}
 
-            <div className="flex flex-col justify-between rounded-2xl border border-amber-900/20 bg-[#EFECE4] p-7 md:col-span-2 lg:col-span-2 dark:border-slate-800 dark:bg-[#0d1322]">
+            <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#E85D04] to-[#C2410C] p-7 text-white shadow-xl dark:border dark:border-[#FF7300]/30 dark:from-[#1b1006] dark:to-[#120b05]">
               <div>
-                <h3 className="font-serif text-xl font-black text-slate-950 sm:text-2xl dark:text-white">
-                  Ready to Take Your Book to the Next Level?
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 font-mono text-[11px] font-bold">
+                  <Award className="h-3.5 w-3.5" />
+                  <span>Why {companyName}?</span>
+                </span>
+                <h3 className="mt-4 text-xl font-black">
+                  Flexibility, Creative Control &amp; Bookstore Quality
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  Whether you are starting a new book project or need assistance with revising and
-                  enhancing existing content, our book content writing services in India are here to
-                  support you every step of the way. Contact us today to discuss your project, share
-                  your ideas, and let us help you create a masterpiece that resonates with readers and
-                  leaves a lasting impact in the literary world.
+                <p className="mt-2 text-sm leading-relaxed text-white/95 dark:text-slate-300">
+                  At {companyName}, we support authors at every stage of their publishing journey—turning
+                  your literary dreams into reality effortlessly and affordably.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => triggerWhatsApp('POD Publishing Consultation')}
+                className="mt-5 inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-full bg-slate-950 px-5 py-2.5 text-xs font-extrabold text-white transition hover:scale-[1.02] dark:bg-[#FF7300] dark:text-slate-950"
+              >
+                <span>Contact Us Today</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-orange-100 bg-[#FFF8F2]/60 py-16 sm:py-20 dark:border-slate-800/80 dark:bg-[#060911]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#E85D04] dark:text-[#FFA600]">
+              4-Step Production Workflow
+            </span>
+            <h2 className="mt-2 text-2xl font-black text-slate-950 sm:text-4xl dark:text-white">
+              How Print-On-Demand Works at {companyName}
+            </h2>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-5">
+              <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0d1322]">
+                <span className="font-mono text-xs font-black text-[#E85D04] dark:text-[#FF7300]">
+                  STEP 01 · SUBMIT YOUR MANUSCRIPT
+                </span>
+                <h3 className="mt-1.5 text-lg font-black text-slate-950 dark:text-white">
+                  Email Manuscript &amp; Cover Design
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Send your manuscript and cover design through email to{' '}
+                  <a
+                    href={`mailto:${emailAddress}`}
+                    className="font-extrabold text-[#E85D04] underline dark:text-[#FFA600]"
+                  >
+                    {emailAddress}
+                  </a>
+                  . We accept multiple formats (.docx, print-ready PDF, InDesign) to make the
+                  process smooth. While sending your manuscript, please mention your{' '}
+                  <strong className="text-slate-900 dark:text-white">book title in the email subject</strong>{' '}
+                  and the purpose of sending in the email body.
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-stone-300/80 pt-4 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => handleInquiry('Discuss My Book Content Writing Project')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#B45309] px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition hover:bg-amber-800 dark:bg-[#FF7300] dark:text-slate-950"
-                >
-                  <FileText className="h-4 w-4" />
-                  <span>Discuss Your Project Today</span>
-                </button>
+              <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0d1322]">
+                <span className="font-mono text-xs font-black text-[#E85D04] dark:text-[#FF7300]">
+                  STEP 03 · PRINT AND DISTRIBUTE
+                </span>
+                <h3 className="mt-1.5 text-lg font-black text-slate-950 dark:text-white">
+                  Automated Single &amp; Bulk Fulfillment
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Once an order is placed, we print, bind, quality-check, and ship the book directly
+                  to you and your customers across India and worldwide.
+                </p>
+              </div>
 
-                <a
-                  href={`tel:${phoneDisplay.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-stone-400/60 bg-white px-4 py-3 text-xs font-extrabold text-slate-900 transition hover:border-[#B45309] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                >
-                  <PhoneCall className="h-4 w-4 text-[#B45309] dark:text-[#FF7300]" />
-                  <span>{phoneDisplay}</span>
-                </a>
+              <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0d1322]">
+                <div className="flex items-center gap-2">
+                  <Truck className="h-4 w-4 text-[#E85D04] dark:text-[#FF7300]" />
+                  <span className="font-mono text-xs font-black text-[#E85D04] dark:text-[#FF7300]">
+                    STEP 04 · SHIPPING CHARGES
+                  </span>
+                </div>
+                <h3 className="mt-1.5 text-lg font-black text-slate-950 dark:text-white">
+                  Transparent Weight-Based Courier Billing
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Shipping charges are billed strictly as per actual parcel weight in Kilograms—with
+                  no hidden packaging markups.
+                </p>
               </div>
             </div>
+
+            <div className="lg:col-span-7">
+              <div className="rounded-3xl border border-orange-200/90 bg-white p-6 shadow-lg sm:p-8 dark:border-slate-800 dark:bg-[#0d1322]">
+                <span className="font-mono text-xs font-black text-[#E85D04] dark:text-[#FF7300]">
+                  STEP 02 · CHOOSE YOUR PRINT OPTIONS
+                </span>
+                <h3 className="mt-1.5 text-2xl font-black text-slate-950 dark:text-white">
+                  Customize Trim Size, Binding &amp; Paper GSM
+                </h3>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                  Select your preferred specifications below—our team will guide you in making the
+                  best choices to suit your book’s vision.
+                </p>
+
+                <div className="mt-6">
+                  <label className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    <Ruler className="h-3.5 w-3.5 text-[#E85D04]" />
+                    <span>Size Options</span>
+                  </label>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {SIZE_OPTIONS.map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                          selectedSize === size
+                            ? 'border-[#E85D04] bg-[#E85D04] text-white dark:border-[#FF7300] dark:bg-[#FF7300] dark:text-slate-950'
+                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#E85D04] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <label className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    <Layers className="h-3.5 w-3.5 text-[#E85D04]" />
+                    <span>Binding Options</span>
+                  </label>
+                  <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {BINDING_OPTIONS.map((bind) => {
+                      const active = selectedBinding === bind.name;
+                      return (
+                        <button
+                          key={bind.name}
+                          type="button"
+                          onClick={() => setSelectedBinding(bind.name)}
+                          className={`cursor-pointer rounded-xl border p-3 text-left transition ${
+                            active
+                              ? 'border-[#E85D04] bg-orange-50/90 dark:border-[#FF7300] dark:bg-[#FF7300]/15'
+                              : 'border-slate-200 bg-slate-50/70 hover:border-[#E85D04]/50 dark:border-slate-800 dark:bg-slate-900/70'
+                          }`}
+                        >
+                          <p className="text-xs font-extrabold text-slate-950 dark:text-white">
+                            {bind.name}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                            {bind.note}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <label className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    <FileText className="h-3.5 w-3.5 text-[#E85D04]" />
+                    <span>Cover &amp; Paper GSM Options</span>
+                  </label>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {PAPER_OPTIONS.map((paper) => {
+                      const label = `${paper.gsm} (${paper.role})`;
+                      const active = selectedPaper === label;
+                      return (
+                        <button
+                          key={label}
+                          type="button"
+                          onClick={() => setSelectedPaper(label)}
+                          className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                            active
+                              ? 'border-[#E85D04] bg-[#E85D04] text-white dark:border-[#FF7300] dark:bg-[#FF7300] dark:text-slate-950'
+                              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#E85D04] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                          }`}
+                        >
+                          {paper.gsm} · {paper.role}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <p className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-950 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+                    <strong>Note:</strong> Generally we use <strong>300 GSM paper</strong> for the
+                    cover and <strong>80 GSM paper</strong> to print inner content, but on demand of
+                    the author we can use <strong>58 GSM paper</strong> as well.
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                  <a
+                    href={`mailto:${emailAddress}?subject=${encodeURIComponent(
+                      'POD Manuscript Submission - [Your Book Title]',
+                    )}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E85D04] hover:underline dark:text-[#FFA600]"
+                  >
+                    <Mail className="h-4 w-4" />
+                    <span>Email: {emailAddress}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => triggerWhatsApp('Custom POD Print Specification')}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-xs font-black uppercase tracking-wider text-white transition hover:bg-[#E85D04] dark:bg-[#FF7300] dark:text-slate-950"
+                  >
+                    <span>Get POD Cost Quote</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#E85D04] dark:text-[#FFA600]">
+                Published Authors · Satisfied with Our Services &amp; Support
+              </span>
+              <h2 className="mt-1.5 text-2xl font-black text-slate-950 sm:text-4xl dark:text-white">
+                Authors Publishing with {companyName}
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate?.('/authors')}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E85D04]/40 px-4 py-2 text-xs font-extrabold text-[#E85D04] transition hover:bg-[#E85D04] hover:text-white dark:border-[#FF7300]/40 dark:text-[#FFA600]"
+            >
+              <span>See All Authors</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PUBLISHED_AUTHORS.map((author) => (
+              <div
+                key={author.name}
+                className="flex items-center gap-3.5 rounded-2xl border border-orange-100 bg-[#FFF8F2]/50 p-4 transition hover:border-[#E85D04]/60 dark:border-slate-800 dark:bg-[#0d1322]"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E85D04] to-[#F48C06] font-serif text-sm font-black text-white">
+                  {author.name.slice(0, 2)}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-black text-slate-950 dark:text-white">
+                    {author.name}
+                  </p>
+                  <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                    {author.genre}
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                    <CheckCircle2 className="h-3 w-3" />
+                    {author.tag}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-orange-100 bg-[#FFF8F2]/60 py-16 sm:py-20 dark:border-slate-800/80 dark:bg-[#060911]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#E85D04] dark:text-[#FFA600]">
+              Author Knowledge Base
+            </span>
+            <h2 className="mt-2 text-2xl font-black text-slate-950 sm:text-4xl dark:text-white">
+              Common FAQs on Print on Demand Book in India
+            </h2>
+          </div>
+
+          <div className="mt-10 space-y-3.5">
+            {POD_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={faq.q}
+                  className="overflow-hidden rounded-2xl border border-orange-100 bg-white dark:border-slate-800 dark:bg-[#0d1322]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span className="text-sm font-extrabold text-slate-950 sm:text-base dark:text-white">
+                      {idx + 1}. {faq.q}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[#E85D04] transition-transform duration-200 dark:text-[#FF7300] ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600 dark:border-slate-800/80 dark:text-slate-300">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -452,4 +860,4 @@ export function Bookcontent({
   );
 }
 
-export default Bookcontent;
+export default PrintOnDemand;
