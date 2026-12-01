@@ -14,6 +14,13 @@ import { Onlinemarketing } from './page/Onlinemarketing';
 import { Authorbranding } from './page/Authorbranding';
 import { Bookcontent } from './page/Bookcontent';
 import { Digitalmarketing } from './page/Digitalmarketing';
+import { Bookpublishingpackage } from './page/Bookpublishingpackage';
+import { Seopackage } from './page/Seopackage';
+import { Smopackage } from './page/Smopackage';
+import { Ppcpackage } from './page/Ppcpackage';
+import { Cropackage } from './page/Cropackage';
+import { Ormpackage } from './page/Ormpackage';
+import { Appdevpackage } from './page/Appdevpackage';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -22,7 +29,7 @@ const THEME_STORAGE_KEY = 'advik-creations-theme-v2';
 
 const getNormalizedPath = () => {
   if (typeof window === 'undefined') return '/';
-  const raw = window.location.pathname.toLowerCase();
+  const raw = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   if (raw === '/home') return '/';
   return raw;
 };
@@ -59,7 +66,8 @@ export function App() {
   }, []);
 
   const handleNavigate = (path: string, sectionId?: string) => {
-    const normalized = path.toLowerCase() === '/home' ? '/' : path.toLowerCase();
+    const cleaned = path.toLowerCase().replace(/\/+$/, '') || '/';
+    const normalized = cleaned === '/home' ? '/' : cleaned;
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', normalized);
     }
@@ -184,6 +192,79 @@ export function App() {
             phoneDisplay="+91 82998 90048"
             onNavigate={handleNavigate}
             onContactAction={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/book-publishing' ||
+          currentPath === '/book-publishing-packages' ||
+          currentPath === '/publishing-packages' ||
+          currentPath === '/packages' ? (
+          <Bookpublishingpackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/seo' ||
+          currentPath === '/packages/seo-packages' ||
+          currentPath === '/seo-packages' ||
+          currentPath === '/affordable-seo-packages' ? (
+          <Seopackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/smo' ||
+          currentPath === '/smo-packages' ||
+          currentPath === '/social-media-optimization-packages' ? (
+          <Smopackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/ppc' ||
+          currentPath === '/ppc-packages' ||
+          currentPath === '/ppc-management-packages' ? (
+          <Ppcpackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/cro' ||
+          currentPath === '/cro-packages' ||
+          currentPath === '/conversion-rate-optimization' ? (
+          <Cropackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/orm' ||
+          currentPath === '/orm-packages' ||
+          currentPath === '/online-reputation-management' ? (
+          <Ormpackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
+          />
+        ) : currentPath === '/packages/app-development' ||
+          currentPath === '/packages/web-development' ||
+          currentPath === '/app-development-packages' ||
+          currentPath === '/web-development-packages' ? (
+          <Appdevpackage
+            companyName="Vagmine Books"
+            whatsappNumber={WHATSAPP_NUMBER}
+            phoneDisplay="+91 82998 90048"
+            onNavigate={handleNavigate}
+            onSelectPlan={handleSelectPlan}
           />
         ) : currentPath === '/publishing-process' || currentPath === '/process' ? (
           <PublicationProcess
